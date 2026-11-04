@@ -593,12 +593,14 @@
       "schema": "ZSLT_SHE"
     }
   },
+  /*
      "EHUB.Synonyms::SY_ZSLT_SHE_Materials_sample_PLM": {
     "target": {
       "object": "Materials_sample_PLM",
       "schema": "ZSLT_SHE"
     }
   },
+  */
    "EHUB.Synonyms::SY_ZSLT_SHE_M3MITLOC": {
     "target": {
       "object": "M3MITLOC",
@@ -692,12 +694,14 @@
 
 
   /***EXTERNAL QC*************/
+  /*
 "EHUB.Synonyms::SY_ZSLT_SHE_Ext_QC_Temp": {
     "target": {
       "object": "Ext_QC_Temp",
       "schema": "ZSLT_SHE"
     }
   },
+  */
   "EHUB.Synonyms::SY_ZSLT_SHE_ExtQC_Temp": {
     "target": {
       "object": "ExtQC_Temp",

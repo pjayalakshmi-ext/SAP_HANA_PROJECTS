@@ -473,19 +473,22 @@
       "schema": "EHUB_STG"
     }
   },
-
+/*
     "EHUB.Synonyms::SY_TA_SHE_SBATCH_BATCHNO_CREATE": {
     "target": {
       "object": "TA_SHE_SBATCH_BATCHNO_CREATE",
       "schema": "EHUB_STG"
     }
   },
+  */
+  /*
   "EHUB.Synonyms::SY_TA_BATCH_M3MITLOC_Basic": {
     "target": {
       "object": "TA_BATCH_M3MITLOC_Basic",
       "schema": "EHUB_STG"
     }
   },
+  
 "EHUB.Synonyms::SY_TA_BATCH_M3MITLOC_CHAR": {
     "target": {
       "object": "TA_BATCH_M3MITLOC_CHAR",
@@ -498,12 +501,15 @@
       "schema": "EHUB_STG"
     }
   },
+  */
+  /*
    "EHUB.Synonyms::SY_TA_BATCH_M3MITLOC_NUM": {
     "target": {
       "object": "TA_BATCH_M3MITLOC_NUM",
       "schema": "EHUB_STG"
     }
   },
+  */
   "EHUB.Synonyms::SY_TA_SBATCH_M3MITLOC_Basic": {
     "target": {
       "object": "TA_SBATCH_M3MITLOC_Basic",
