@@ -10,6 +10,9 @@
   <DataSource id="EHUB.Synonyms::SY_ZSLT_SHE_MARA_Xref">
     <resourceUri>EHUB.Synonyms::SY_ZSLT_SHE_MARA_Xref</resourceUri>
   </DataSource>
+  <DataSource id="EHUB.Synonyms::SY_ZSLT_SHE_STGM3MITWHL">
+    <resourceUri>EHUB.Synonyms::SY_ZSLT_SHE_STGM3MITWHL</resourceUri>
+  </DataSource>
 </dataSources>
 <snapshotProcedures/>
 <calculationViews>
@@ -18,19 +21,30 @@
       <viewAttribute id="MLITNO"/>
     
       <viewAttribute id="MLBANO"/>
+    
+      <viewAttribute id="MLWHLO"/>
+      <viewAttribute id="MLWHLT"/>
     </viewAttributes>
     <calculatedViewAttributes>
       <calculatedViewAttribute id="T_MLITNO" datatype="NVARCHAR" length="13" expressionLanguage="SQL">
         <formula>trim(&quot;MLITNO&quot;)</formula>
       </calculatedViewAttribute>
+    
+      <calculatedViewAttribute id="CC_MLWHLO" datatype="NVARCHAR" length="13" expressionLanguage="SQL">
+    
+        <formula>trim(UPPER(&quot;MLWHLO&quot;))</formula>
+    
+      </calculatedViewAttribute>
     </calculatedViewAttributes>
     <input node="EHUB.Synonyms::SY_ZSLT_SHE_STGM3MITLOC"/>
   </calculationView>
-  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_MARAX">
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_MARAX" filterExpressionLanguage="SQL">
     <viewAttributes>
       <viewAttribute id="MATNR"/>
       <viewAttribute id="BISMT"/>
       <viewAttribute id="MATKL"/>
+    
+      <viewAttribute id="XCHPF"/>
     </viewAttributes>
     <calculatedViewAttributes>
       <calculatedViewAttribute id="CC_BISMT" datatype="NVARCHAR" length="13" expressionLanguage="SQL">
@@ -38,17 +52,45 @@
       </calculatedViewAttribute>
     </calculatedViewAttributes>
     <input node="EHUB.Synonyms::SY_ZSLT_SHE_MARA_Xref"/>
+    <filter>trim(UPPER(&quot;MATKL&quot;)) in ('YRM02', 'YSF01')</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="SRC_MITWHL" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="MWWHLO"/>
+      <viewAttribute id="MWSUNO"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="CC_MWWHLO" datatype="NVARCHAR" length="13" expressionLanguage="SQL">
+        <formula>trim(UPPER(&quot;MWWHLO&quot;))</formula>
+      </calculatedViewAttribute>
+    
+      <calculatedViewAttribute id="CC_MWSNUO" datatype="NVARCHAR" length="13" expressionLanguage="SQL">
+    
+        <formula>trim(UPPER(&quot;MWSUNO&quot;))</formula>
+    
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="EHUB.Synonyms::SY_ZSLT_SHE_STGM3MITWHL"/>
+    <filter>&quot;MWSUNO&quot; is not NULL</filter>
   </calculationView>
   <calculationView xsi:type="Calculation:JoinView" id="Join_1" cardinality="C1_1" joinType="inner" ignoreMultipleOutputsForFilter="false">
     <viewAttributes>
       <viewAttribute id="MATNR"/>
       <viewAttribute id="MATKL"/>
       <viewAttribute id="MLBANO"/>
+      <viewAttribute id="MLWHLO"/>
+      <viewAttribute id="MLWHLT"/>
+      <viewAttribute id="CC_MLWHLO"/>
+      <viewAttribute id="MLITNO"/>
       <viewAttribute hidden="true" id="JOIN$T_MLITNO$BISMT"/>
     </viewAttributes>
     <calculatedViewAttributes/>
     <input node="Proj_MITLOC">
       <mapping xsi:type="Calculation:AttributeMapping" target="MLBANO" source="MLBANO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MLWHLO" source="MLWHLO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MLWHLT" source="MLWHLT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="CC_MLWHLO" source="CC_MLWHLO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MLITNO" source="MLITNO"/>
       <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$T_MLITNO$BISMT" source="T_MLITNO"/>
     </input>
     <input node="Projection_MARAX">
@@ -58,23 +100,144 @@
     </input>
     <joinAttribute name="JOIN$T_MLITNO$BISMT"/>
   </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_2" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="MWWHLO"/>
+      <viewAttribute id="MWSUNO"/>
+      <viewAttribute id="CC_MWWHLO"/>
+    
+      <viewAttribute id="CC_MWSNUO"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="SRC_MITWHL"/>
+  
+    <filter>&quot;CC_MWSNUO&quot; &lt;&gt;''</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Source" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="MATNR"/>
+      <viewAttribute id="MATKL"/>
+      <viewAttribute id="MLBANO"/>
+      <viewAttribute id="MLWHLO"/>
+      <viewAttribute id="MLWHLT"/>
+      <viewAttribute id="CC_MLWHLO"/>
+    
+      <viewAttribute id="MLITNO"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Join_1"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_2" cardinality="CN_N" joinType="leftOuter" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="MATNR"/>
+      <viewAttribute id="MATKL"/>
+      <viewAttribute id="MLBANO"/>
+      <viewAttribute id="MLWHLO"/>
+      <viewAttribute id="MLWHLT"/>
+      <viewAttribute id="CC_MLWHLO"/>
+      <viewAttribute id="CC_MWWHLO"/>
+      <viewAttribute id="MWSUNO"/>
+      <viewAttribute id="MLITNO"/>
+      <viewAttribute id="CC_MWSNUO"/>
+      <viewAttribute hidden="true" id="JOIN$CC_MLWHLO$CC_MWWHLO"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Source">
+      <mapping xsi:type="Calculation:AttributeMapping" target="MATNR" source="MATNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MATKL" source="MATKL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MLBANO" source="MLBANO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MLWHLO" source="MLWHLO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MLWHLT" source="MLWHLT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="CC_MLWHLO" source="CC_MLWHLO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MLITNO" source="MLITNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$CC_MLWHLO$CC_MWWHLO" source="CC_MLWHLO"/>
+    </input>
+    <input node="Projection_2">
+      <mapping xsi:type="Calculation:AttributeMapping" target="CC_MWWHLO" source="CC_MWWHLO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MWSUNO" source="MWSUNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="CC_MWSNUO" source="CC_MWSNUO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$CC_MLWHLO$CC_MWWHLO" source="CC_MWWHLO"/>
+    </input>
+    <joinAttribute name="JOIN$CC_MLWHLO$CC_MWWHLO"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_1">
+    <viewAttributes>
+      <viewAttribute id="MATNR"/>
+      <viewAttribute id="MATKL"/>
+      <viewAttribute id="MLBANO"/>
+      <viewAttribute id="MLWHLO"/>
+      <viewAttribute id="MLWHLT"/>
+      <viewAttribute id="CC_MLWHLO"/>
+      <viewAttribute id="CC_MWWHLO"/>
+      <viewAttribute id="MWSUNO"/>
+    
+      <viewAttribute id="MLITNO"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Join_2">
+      <mapping xsi:type="Calculation:AttributeMapping" target="MWSUNO" source="CC_MWSNUO"/>
+    </input>
+  </calculationView>
+  <calculationView xsi:type="Calculation:AggregationView" id="Aggregation_1">
+    <viewAttributes>
+      <viewAttribute id="MATNR"/>
+      <viewAttribute id="MATKL"/>
+      <viewAttribute id="MLBANO"/>
+      <viewAttribute id="MLWHLO"/>
+      <viewAttribute id="MLWHLT"/>
+      <viewAttribute id="CC_MLWHLO"/>
+      <viewAttribute id="CC_MWWHLO"/>
+      <viewAttribute id="MWSUNO"/>
+    
+      <viewAttribute id="MLITNO"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <restrictedViewAttributes/>
+    <input node="Projection_1"/>
+  </calculationView>
 </calculationViews>
 
-<logicalModel id="Join_1" filterExpressionLanguage="SQL">
+<logicalModel id="Aggregation_1" filterExpressionLanguage="SQL">
   <attributes>
     <attribute id="MATNR" order="22" displayAttribute="false" attributeHierarchyActive="false">
       <descriptions defaultDescription="MATNR"/>
-      <keyMapping columnObjectName="Join_1" columnName="MATNR"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="MATNR"/>
     </attribute>
     <attribute id="MATKL" order="23" displayAttribute="false" attributeHierarchyActive="false">
       <descriptions defaultDescription="MATKL"/>
-      <keyMapping columnObjectName="Join_1" columnName="MATKL"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="MATKL"/>
     </attribute>
   
     <attribute id="MLBANO" order="27" displayAttribute="false" attributeHierarchyActive="false">
       <descriptions defaultDescription="MLBANO"/>
   
-      <keyMapping columnObjectName="Join_1" columnName="MLBANO"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="MLBANO"/>
+  
+    </attribute>
+  
+    <attribute id="MLWHLT" order="28" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MLWHLT"/>
+  
+      <keyMapping columnObjectName="Aggregation_1" columnName="MLWHLT"/>
+  
+    </attribute>
+    <attribute id="CC_MLWHLO" order="29" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="CC_MLWHLO"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="CC_MLWHLO"/>
+    </attribute>
+    <attribute id="CC_MWWHLO" order="30" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="CC_MWWHLO"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="CC_MWWHLO"/>
+    </attribute>
+    <attribute id="MWSUNO" order="31" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MWSUNO"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="MWSUNO"/>
+    </attribute>
+  
+    <attribute id="MLITNO" order="32" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MLITNO"/>
+  
+      <keyMapping columnObjectName="Aggregation_1" columnName="MLITNO"/>
   
     </attribute>
   </attributes>
@@ -204,27 +367,30 @@
   <calculatedMeasures/>
   <restrictedMeasures/>
 
-  <filter>&quot;MATNR&quot; IN
-('CDB1081101','C3RU040/30540','CUCD60030028','C2AC305/66160200','CUJ3282B639','CUGD00010001')</filter>
+  <filter>&quot;MWSUNO&quot; is not NULL</filter>
 
 </logicalModel>
 <layout>
   <shapes>
     <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
-      <upperLeftCorner x="323" y="112"/>
+      <upperLeftCorner x="356" y="112"/>
     
       <rectangleSize width="160"/>
     </shape>
     <shape expanded="true" modelObjectName="Proj_MITLOC" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="92" y="376"/>
+      <upperLeftCorner x="92" y="891"/>
       <rectangleSize height="30" width="245"/>
     </shape>
     <shape expanded="true" modelObjectName="Projection_MARAX" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="387" y="376"/>
+      <upperLeftCorner x="387" y="891"/>
       <rectangleSize height="30" width="240"/>
     </shape>
+    <shape expanded="true" modelObjectName="SRC_MITWHL" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="32" y="677"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
     <shape expanded="true" modelObjectName="Join_1" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="323" y="217"/>
+      <upperLeftCorner x="457" y="778"/>
       <rectangleSize height="30" width="160"/>
     </shape>
     <shape modelObjectName="Proj_MITLOC" modelObjectNameSpace="Join_1" modelObjectType="JoinNodeInput">
@@ -234,6 +400,36 @@
     <shape modelObjectName="Projection_MARAX" modelObjectNameSpace="Join_1" modelObjectType="JoinNodeInput">
       <upperLeftCorner x="-385" y="64"/>
       <rectangleSize width="173"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="Projection_2" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="81" y="592"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="Source" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="390" y="606"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Join_2" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="330" y="446"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="Source" modelObjectNameSpace="Join_2" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="20" y="30"/>
+      <rectangleSize width="175"/>
+    </shape>
+    <shape modelObjectName="Projection_2" modelObjectNameSpace="Join_2" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="320" y="30"/>
+      <rectangleSize width="180"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="330" y="341"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Aggregation_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="356" y="217"/>
+      <rectangleSize height="30" width="160"/>
     </shape></shapes>
 </layout>
 </Calculation:scenario>

@@ -13,7 +13,7 @@
 </dataSources>
 <snapshotProcedures/>
 <calculationViews>
-  <calculationView xsi:type="Calculation:ProjectionView" id="Proj_MITLOC" filterExpressionLanguage="SQL">
+  <calculationView xsi:type="Calculation:ProjectionView" id="Proj_MITLOC">
     <viewAttributes>
       <viewAttribute id="MLITNO"/>
       <viewAttribute id="MLWHSL"/>
@@ -116,7 +116,7 @@
   <calculatedMeasures/>
   <restrictedMeasures/>
 
-  <filter>&quot;Rule_:_To_migrate_?&quot;='Yes'</filter>
+  <filter>&quot;Rule_:_To_migrate_?&quot; in ('Yes')</filter>
 
 </logicalModel>
 <layout>

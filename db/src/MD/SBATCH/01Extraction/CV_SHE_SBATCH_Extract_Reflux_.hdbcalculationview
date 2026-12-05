@@ -10,7 +10,7 @@
 </dataSources>
 <snapshotProcedures/>
 <calculationViews>
-  <calculationView xsi:type="Calculation:ProjectionView" id="Proj_HLGEINP">
+  <calculationView xsi:type="Calculation:ProjectionView" id="Proj_HLGEINP" filterExpressionLanguage="SQL">
     <viewAttributes>
       <viewAttribute id="GENSUP"/>
       <viewAttribute id="GESCRE"/>
@@ -24,9 +24,31 @@
     
       <viewAttribute id="GEQGEI"/>
       <viewAttribute id="GECDPO"/>
+    
+      <viewAttribute id="GECTST"/>
     </viewAttributes>
     <calculatedViewAttributes/>
     <input node="EHUB.Synonyms::SY_ZSLT_SHE_STGHLGEINP"/>
+    <filter>trim(UPPER(&quot;GECDPO&quot;))='P01'</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_1" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="GENSUP"/>
+      <viewAttribute id="GESCRE"/>
+      <viewAttribute id="GEACRE"/>
+      <viewAttribute id="GEMCRE"/>
+      <viewAttribute id="GEJCRE"/>
+      <viewAttribute id="GECFOU"/>
+      <viewAttribute id="GELOT2"/>
+      <viewAttribute id="GELOTF"/>
+      <viewAttribute id="GECART"/>
+      <viewAttribute id="GEQGEI"/>
+      <viewAttribute id="GECDPO"/>
+      <viewAttribute id="GECTST"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Proj_HLGEINP"/>
+    <filter>&quot;GECTST&quot;='200'</filter>
   </calculationView>
   <calculationView xsi:type="Calculation:RankView" id="Rank_1">
     <viewAttributes>
@@ -44,7 +66,7 @@
       <viewAttribute id="GECDPO"/>
     </viewAttributes>
     <calculatedViewAttributes/>
-    <input node="Proj_HLGEINP"/>
+    <input node="Projection_1"/>
     <rankingFilter type="RANK" offsetReference="FRONT" dynamicPartitionAttributes="false">
       <partitionViewAttributeName id="GENSUP"/>
       <order byViewAttributeName="GECART" direction="ASC"/>
@@ -243,11 +265,16 @@ LPAD(&quot;GEJCRE&quot;, 2, '0')</formula>
     </shape>
   
     <shape expanded="true" modelObjectName="Proj_HLGEINP" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="92" y="342"/>
+      <upperLeftCorner x="82" y="482"/>
       <rectangleSize height="30" width="160"/>
     </shape>
     <shape expanded="true" modelObjectName="Rank_1" modelObjectNameSpace="CalculationView">
       <upperLeftCorner x="92" y="217"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="Projection_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="92" y="370"/>
       <rectangleSize height="30" width="160"/>
     </shape>
   </shapes>
