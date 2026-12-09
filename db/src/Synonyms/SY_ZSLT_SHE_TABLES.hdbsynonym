@@ -733,5 +733,25 @@
       "object": "M3MPPOAD",
       "schema": "ZSLT_SHE"
     }
+  },
+   "EHUB.Synonyms::SY_M3MITLOC_DATAPROFILING_DATA": {
+    "target": {
+      "object": "M3MITLOC_DATAPROFILING_DATA",
+      "schema": "ZSLT_SHE"
+    }
+  },
+  "EHUB.Synonyms::SY_VT_M3MITWHL": {
+    "target": {
+      "object": "M3MITWHL",
+      "schema": "ZSLT_SHE"
+    }
+  },
+  "EHUB.Synonyms::SY_VT_Ref_HLGEINP": {
+  "target":{
+    "object":"Ref_HLGEINP",
+    "schema":"ZSLT_SHE"
   }
+}
+
+ 
   }

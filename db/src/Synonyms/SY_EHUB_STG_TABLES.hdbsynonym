@@ -694,6 +694,15 @@
       "object": "TA_SHE_EXQC_STK_TRANSFORM",
       "schema": "EHUB_STG"
     }
+    },
+
+    "EHUB.Synonyms::SY_TA_SHE_SUBCO_STK_TRANSFORM_SUBCONUM": {
+    "target": {
+      "object": "TA_SHE_SUBCO_STK_TRANSFORM_SUBCONUM",
+      "schema": "EHUB_STG"
+    }
+   
+
     }
 
 
