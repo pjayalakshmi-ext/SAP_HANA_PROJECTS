@@ -110,10 +110,9 @@
     </viewAttributes>
     <calculatedViewAttributes/>
     <input node="SRC_MITWHL"/>
-  
     <filter>&quot;CC_MWSNUO&quot; &lt;&gt;''</filter>
   </calculationView>
-  <calculationView xsi:type="Calculation:ProjectionView" id="Source" filterExpressionLanguage="SQL">
+  <calculationView xsi:type="Calculation:ProjectionView" id="Source">
     <viewAttributes>
       <viewAttribute id="MATNR"/>
       <viewAttribute id="MATKL"/>
@@ -127,7 +126,7 @@
     <calculatedViewAttributes/>
     <input node="Join_1"/>
   </calculationView>
-  <calculationView xsi:type="Calculation:JoinView" id="Join_2" cardinality="CN_N" joinType="leftOuter" filterExpressionLanguage="SQL">
+  <calculationView xsi:type="Calculation:JoinView" id="Join_2" cardinality="CN_N" joinType="leftOuter">
     <viewAttributes>
       <viewAttribute id="MATNR"/>
       <viewAttribute id="MATKL"/>

@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="CV_SHE_GBATCH_M3MITLOC_DATAPROFILING" applyPrivilegeType="NONE" dataCategory="DIMENSION" dimensionType="STANDARD" schemaVersion="3.0" hierarchyGeneration="SQL" outputViewType="Projection" cacheInvalidationPeriod="NONE" enforceSqlExecution="true" application="BAS">
+<descriptions defaultDescription="CV_SHE_GBATCH_M3MITLOC_DATAPROFILING"/>
+<localVariables/>
+<variableMappings/>
+<dataSources>
+  <DataSource id="EHUB.Synonyms::SY_ZSLT_SHE_STGM3MITLOC">
+    <resourceUri>EHUB.Synonyms::SY_ZSLT_SHE_STGM3MITLOC</resourceUri>
+  </DataSource>
+</dataSources>
+<snapshotProcedures/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:ProjectionView" id="MITLOC_SRC">
+    <viewAttributes>
+      <viewAttribute id="MLCONO"/>
+      <viewAttribute id="MLFACI"/>
+      <viewAttribute id="MLITNO"/>
+      <viewAttribute id="MLWHLO"/>
+      <viewAttribute id="MLWHLT"/>
+      <viewAttribute id="MLWHSL"/>
+      <viewAttribute id="MLBANO"/>
+      <viewAttribute id="MLBREF"/>
+      <viewAttribute id="MLBRE2"/>
+      <viewAttribute id="MLCAMU"/>
+      <viewAttribute id="MLREPN"/>
+      <viewAttribute id="MLSLTP"/>
+      <viewAttribute id="MLSTQT"/>
+      <viewAttribute id="MLALQT"/>
+      <viewAttribute id="MLPLQT"/>
+      <viewAttribute id="MLSTAS"/>
+      <viewAttribute id="MLIDDT"/>
+      <viewAttribute id="MLALOC"/>
+      <viewAttribute id="CREATED_AT"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="EHUB.Synonyms::SY_ZSLT_SHE_STGM3MITLOC"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_1">
+    <viewAttributes>
+      <viewAttribute id="MLCONO"/>
+      <viewAttribute id="MLFACI"/>
+      <viewAttribute id="MLITNO"/>
+      <viewAttribute id="MLWHLO"/>
+      <viewAttribute id="MLWHLT"/>
+      <viewAttribute id="MLWHSL"/>
+      <viewAttribute id="MLBANO"/>
+      <viewAttribute id="MLBREF"/>
+      <viewAttribute id="MLBRE2"/>
+      <viewAttribute id="MLCAMU"/>
+      <viewAttribute id="MLREPN"/>
+      <viewAttribute id="MLSLTP"/>
+      <viewAttribute id="MLSTQT"/>
+      <viewAttribute id="MLALQT"/>
+      <viewAttribute id="MLPLQT"/>
+      <viewAttribute id="MLSTAS"/>
+      <viewAttribute id="MLIDDT"/>
+      <viewAttribute id="MLALOC"/>
+      <viewAttribute id="CREATED_AT"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="MITLOC_MN_CHECK" datatype="INTEGER" expressionLanguage="SQL">
+        <formula>case when trim(&quot;MLITNO&quot;) ='' then 1 else 0 end  </formula>
+      </calculatedViewAttribute>
+    
+      <calculatedViewAttribute id="MLSTQT_MN_CHECK" datatype="INTEGER" expressionLanguage="SQL">
+    
+        <formula>case when trim(&quot;MLSTQT&quot;)='0' or &quot;MLSTQT&quot; is nULL then 1 else 0 end </formula>
+    
+      </calculatedViewAttribute>
+      <calculatedViewAttribute id="MLBANO_MN_CHECK" datatype="INTEGER" expressionLanguage="SQL">
+        <formula>case when trim(&quot;MLBANO&quot;)='' or &quot;MLBANO&quot; is null then 1 else 0 end</formula>
+      </calculatedViewAttribute>
+      <calculatedViewAttribute id="MLBANO_BR_CHECK" datatype="INTEGER" expressionLanguage="SQL">
+        <formula>case when trim(UPPER(&quot;MLBANO&quot;)) in ('STD','1','2','3','4','5') then 0 else 1 end </formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="MITLOC_SRC"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_2">
+    <viewAttributes>
+      <viewAttribute id="MLCONO"/>
+      <viewAttribute id="MLFACI"/>
+      <viewAttribute id="MLITNO"/>
+      <viewAttribute id="MLWHLO"/>
+      <viewAttribute id="MLWHLT"/>
+      <viewAttribute id="MLWHSL"/>
+      <viewAttribute id="MLBANO"/>
+      <viewAttribute id="MLBREF"/>
+      <viewAttribute id="MLBRE2"/>
+      <viewAttribute id="MLCAMU"/>
+      <viewAttribute id="MLREPN"/>
+      <viewAttribute id="MLSLTP"/>
+      <viewAttribute id="MLSTQT"/>
+      <viewAttribute id="MLALQT"/>
+      <viewAttribute id="MLPLQT"/>
+      <viewAttribute id="MLSTAS"/>
+      <viewAttribute id="MLIDDT"/>
+      <viewAttribute id="MLALOC"/>
+      <viewAttribute id="CREATED_AT"/>
+      <viewAttribute id="MITLOC_MN_CHECK"/>
+    
+      <viewAttribute id="MLSTQT_MN_CHECK"/>
+      <viewAttribute id="MLBANO_MN_CHECK"/>
+      <viewAttribute id="MLBANO_BR_CHECK"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="Reason" datatype="NVARCHAR" length="1300" expressionLanguage="SQL">
+        <formula>case when &quot;MITLOC_MN_CHECK&quot;=1 then 'MISSING_ARTICAL. ' 
+else ''  end ||
+case when &quot;MLSTQT_MN_CHECK&quot;=1 then 'MISSING QUNATITY. ' else ''  end || 
+case when &quot;MLBANO_MN_CHECK&quot;=1 then 'MISSING NUANCE. ' else '' end ||
+case when &quot;MLBANO_BR_CHECK&quot;=1 then 'INVALID NUANCE.' else '' end </formula>
+      </calculatedViewAttribute>
+      <calculatedViewAttribute id="TechValid_Flag" datatype="NVARCHAR" length="13" expressionLanguage="SQL">
+        <formula>case when &quot;MITLOC_MN_CHECK&quot;=1 or 
+&quot;MLSTQT_MN_CHECK&quot;=1 or
+&quot;MLBANO_MN_CHECK&quot;=1 or 
+&quot;MLBANO_BR_CHECK&quot;=1 
+then 'N' else 'Y' end </formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="Projection_1"/>
+  </calculationView>
+</calculationViews>
+
+<logicalModel id="Projection_2">
+  <attributes>
+    <attribute id="MLCONO" order="1" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MLCONO"/>
+      <keyMapping columnObjectName="Projection_2" columnName="MLCONO"/>
+    </attribute>
+    <attribute id="MLFACI" order="2" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MLFACI"/>
+      <keyMapping columnObjectName="Projection_2" columnName="MLFACI"/>
+    </attribute>
+    <attribute id="MLITNO" order="3" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MLITNO"/>
+      <keyMapping columnObjectName="Projection_2" columnName="MLITNO"/>
+    </attribute>
+    <attribute id="MLWHLO" order="4" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MLWHLO"/>
+      <keyMapping columnObjectName="Projection_2" columnName="MLWHLO"/>
+    </attribute>
+    <attribute id="MLWHLT" order="5" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MLWHLT"/>
+      <keyMapping columnObjectName="Projection_2" columnName="MLWHLT"/>
+    </attribute>
+    <attribute id="MLWHSL" order="6" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MLWHSL"/>
+      <keyMapping columnObjectName="Projection_2" columnName="MLWHSL"/>
+    </attribute>
+    <attribute id="MLBANO" order="7" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MLBANO"/>
+      <keyMapping columnObjectName="Projection_2" columnName="MLBANO"/>
+    </attribute>
+    <attribute id="MLBREF" order="8" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MLBREF"/>
+      <keyMapping columnObjectName="Projection_2" columnName="MLBREF"/>
+    </attribute>
+    <attribute id="MLBRE2" order="9" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MLBRE2"/>
+      <keyMapping columnObjectName="Projection_2" columnName="MLBRE2"/>
+    </attribute>
+    <attribute id="MLCAMU" order="10" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MLCAMU"/>
+      <keyMapping columnObjectName="Projection_2" columnName="MLCAMU"/>
+    </attribute>
+    <attribute id="MLREPN" order="11" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MLREPN"/>
+      <keyMapping columnObjectName="Projection_2" columnName="MLREPN"/>
+    </attribute>
+    <attribute id="MLSLTP" order="12" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MLSLTP"/>
+      <keyMapping columnObjectName="Projection_2" columnName="MLSLTP"/>
+    </attribute>
+    <attribute id="MLSTQT" order="13" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MLSTQT"/>
+      <keyMapping columnObjectName="Projection_2" columnName="MLSTQT"/>
+    </attribute>
+    <attribute id="MLALQT" order="14" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MLALQT"/>
+      <keyMapping columnObjectName="Projection_2" columnName="MLALQT"/>
+    </attribute>
+    <attribute id="MLPLQT" order="15" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MLPLQT"/>
+      <keyMapping columnObjectName="Projection_2" columnName="MLPLQT"/>
+    </attribute>
+    <attribute id="MLSTAS" order="16" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MLSTAS"/>
+      <keyMapping columnObjectName="Projection_2" columnName="MLSTAS"/>
+    </attribute>
+    <attribute id="MLIDDT" order="17" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MLIDDT"/>
+      <keyMapping columnObjectName="Projection_2" columnName="MLIDDT"/>
+    </attribute>
+    <attribute id="MLALOC" order="18" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MLALOC"/>
+      <keyMapping columnObjectName="Projection_2" columnName="MLALOC"/>
+    </attribute>
+    <attribute id="CREATED_AT" order="19" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="CREATED_AT"/>
+      <keyMapping columnObjectName="Projection_2" columnName="CREATED_AT"/>
+    </attribute>
+    <attribute id="Reason" order="20" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Reason"/>
+      <keyMapping columnObjectName="Projection_2" columnName="Reason"/>
+    </attribute>
+    <attribute id="TechValid_Flag" order="21" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="TechValid_Flag"/>
+      <keyMapping columnObjectName="Projection_2" columnName="TechValid_Flag"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+    
+  
+    <shape expanded="true" modelObjectName="MITLOC_SRC" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="-43" y="510"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="-68" y="373"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_2" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="-113" y="218"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

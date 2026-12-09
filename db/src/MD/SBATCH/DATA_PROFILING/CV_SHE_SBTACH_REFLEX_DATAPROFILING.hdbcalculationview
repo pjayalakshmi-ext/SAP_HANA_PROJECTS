@@ -1,0 +1,1674 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="CV_SHE_SBTACH_REFLEX_DATAPROFILING" applyPrivilegeType="NONE" dataCategory="DIMENSION" dimensionType="STANDARD" schemaVersion="3.0" hierarchyGeneration="SQL" outputViewType="Projection" cacheInvalidationPeriod="NONE" enforceSqlExecution="true" application="BAS">
+<descriptions defaultDescription="CV_SHE_SBTACH_REFLEX_DATAPROFILING"/>
+<localVariables/>
+<variableMappings/>
+<dataSources>
+  <DataSource id="EHUB.Synonyms::SY_ZSLT_SHE_STGHLGEINP">
+    <resourceUri>EHUB.Synonyms::SY_ZSLT_SHE_STGHLGEINP</resourceUri>
+  </DataSource>
+  <DataSource id="EHUB.Synonyms::SY_ZSLT_SHE_LFB1">
+    <resourceUri>EHUB.Synonyms::SY_ZSLT_SHE_LFB1</resourceUri>
+  </DataSource>
+</dataSources>
+<snapshotProcedures/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Reflex_Src" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="GECACT"/>
+      <viewAttribute id="GENGEI"/>
+      <viewAttribute id="GENIGE"/>
+      <viewAttribute id="GECDPO"/>
+      <viewAttribute id="GENSUP"/>
+      <viewAttribute id="GENCOL"/>
+      <viewAttribute id="GECART"/>
+      <viewAttribute id="GECVLA"/>
+      <viewAttribute id="GECPRP"/>
+      <viewAttribute id="GECQAL"/>
+      <viewAttribute id="GECTST"/>
+      <viewAttribute id="GEQGEI"/>
+      <viewAttribute id="GEPNGE"/>
+      <viewAttribute id="GEPBGE"/>
+      <viewAttribute id="GEPRGE"/>
+      <viewAttribute id="GEMTGE"/>
+      <viewAttribute id="GECDES"/>
+      <viewAttribute id="GECFDS"/>
+      <viewAttribute id="GERRSO"/>
+      <viewAttribute id="GECDOR"/>
+      <viewAttribute id="GERODP"/>
+      <viewAttribute id="GETDJG"/>
+      <viewAttribute id="GECFOU"/>
+      <viewAttribute id="GECDPR"/>
+      <viewAttribute id="GENANN"/>
+      <viewAttribute id="GENREC"/>
+      <viewAttribute id="GELOTF"/>
+      <viewAttribute id="GELOT2"/>
+      <viewAttribute id="GELOT3"/>
+      <viewAttribute id="GESFAB"/>
+      <viewAttribute id="GEAFAB"/>
+      <viewAttribute id="GEMFAB"/>
+      <viewAttribute id="GEJFAB"/>
+      <viewAttribute id="GEHFAB"/>
+      <viewAttribute id="GESREG"/>
+      <viewAttribute id="GEAREG"/>
+      <viewAttribute id="GEMREG"/>
+      <viewAttribute id="GEJREG"/>
+      <viewAttribute id="GEHERE"/>
+      <viewAttribute id="GESDLU"/>
+      <viewAttribute id="GEADLU"/>
+      <viewAttribute id="GEMDLU"/>
+      <viewAttribute id="GEJDLU"/>
+      <viewAttribute id="GESDLV"/>
+      <viewAttribute id="GEADLV"/>
+      <viewAttribute id="GEMDLV"/>
+      <viewAttribute id="GEJDLV"/>
+      <viewAttribute id="GESDLC"/>
+      <viewAttribute id="GEADLC"/>
+      <viewAttribute id="GEMDLC"/>
+      <viewAttribute id="GEJDLC"/>
+      <viewAttribute id="GESDOR"/>
+      <viewAttribute id="GEADOR"/>
+      <viewAttribute id="GEMDOR"/>
+      <viewAttribute id="GEJDOR"/>
+      <viewAttribute id="GETGDI"/>
+      <viewAttribute id="GETGBL"/>
+      <viewAttribute id="GECMBG"/>
+      <viewAttribute id="GETBDO"/>
+      <viewAttribute id="GESDOU"/>
+      <viewAttribute id="GEADOU"/>
+      <viewAttribute id="GEMDOU"/>
+      <viewAttribute id="GEJDOU"/>
+      <viewAttribute id="GEHDOU"/>
+      <viewAttribute id="GETBST"/>
+      <viewAttribute id="GESSTA"/>
+      <viewAttribute id="GEASTA"/>
+      <viewAttribute id="GEMSTA"/>
+      <viewAttribute id="GEJSTA"/>
+      <viewAttribute id="GEHSTA"/>
+      <viewAttribute id="GETBCT"/>
+      <viewAttribute id="GETBRC"/>
+      <viewAttribute id="GETBEM"/>
+      <viewAttribute id="GETGIN"/>
+      <viewAttribute id="GECDP1"/>
+      <viewAttribute id="GENANR"/>
+      <viewAttribute id="GENUMR"/>
+      <viewAttribute id="GENLIR"/>
+      <viewAttribute id="GENAPL"/>
+      <viewAttribute id="GENPRL"/>
+      <viewAttribute id="GENOBJ"/>
+      <viewAttribute id="GENCOM"/>
+      <viewAttribute id="GESCRE"/>
+      <viewAttribute id="GEACRE"/>
+      <viewAttribute id="GEMCRE"/>
+      <viewAttribute id="GEJCRE"/>
+      <viewAttribute id="GEHCRE"/>
+      <viewAttribute id="GECPCR"/>
+      <viewAttribute id="CREATED_AT"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="EHUB.Synonyms::SY_ZSLT_SHE_STGHLGEINP"/>
+  
+    <filter>trim(&quot;GECTST&quot;)='200'</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="LFB1" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="MANDT"/>
+      <viewAttribute id="LIFNR"/>
+      <viewAttribute id="BUKRS"/>
+      <viewAttribute id="ALTKN"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="CC_ALTKN" datatype="NVARCHAR" length="80" expressionLanguage="SQL">
+        <formula>trim(UPPER(&quot;ALTKN&quot;))</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="EHUB.Synonyms::SY_ZSLT_SHE_LFB1"/>
+    <filter>&quot;MANDT&quot;='100' and &quot;BUKRS&quot;='U117'
+and ( &quot;ALTKN&quot; is not null and  trim(&quot;ALTKN&quot;)&lt;&gt;'')</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="SRC" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="GECACT"/>
+      <viewAttribute id="GENGEI"/>
+      <viewAttribute id="GENIGE"/>
+      <viewAttribute id="GECDPO"/>
+      <viewAttribute id="GENSUP"/>
+      <viewAttribute id="GENCOL"/>
+      <viewAttribute id="GECART"/>
+      <viewAttribute id="GECVLA"/>
+      <viewAttribute id="GECPRP"/>
+      <viewAttribute id="GECQAL"/>
+      <viewAttribute id="GECTST"/>
+      <viewAttribute id="GEQGEI"/>
+      <viewAttribute id="GEPNGE"/>
+      <viewAttribute id="GEPBGE"/>
+      <viewAttribute id="GEPRGE"/>
+      <viewAttribute id="GEMTGE"/>
+      <viewAttribute id="GECDES"/>
+      <viewAttribute id="GECFDS"/>
+      <viewAttribute id="GERRSO"/>
+      <viewAttribute id="GECDOR"/>
+      <viewAttribute id="GERODP"/>
+      <viewAttribute id="GETDJG"/>
+      <viewAttribute id="GECFOU"/>
+      <viewAttribute id="GECDPR"/>
+      <viewAttribute id="GENANN"/>
+      <viewAttribute id="GENREC"/>
+      <viewAttribute id="GELOTF"/>
+      <viewAttribute id="GELOT2"/>
+      <viewAttribute id="GELOT3"/>
+      <viewAttribute id="GESFAB"/>
+      <viewAttribute id="GEAFAB"/>
+      <viewAttribute id="GEMFAB"/>
+      <viewAttribute id="GEJFAB"/>
+      <viewAttribute id="GEHFAB"/>
+      <viewAttribute id="GESREG"/>
+      <viewAttribute id="GEAREG"/>
+      <viewAttribute id="GEMREG"/>
+      <viewAttribute id="GEJREG"/>
+      <viewAttribute id="GEHERE"/>
+      <viewAttribute id="GESDLU"/>
+      <viewAttribute id="GEADLU"/>
+      <viewAttribute id="GEMDLU"/>
+      <viewAttribute id="GEJDLU"/>
+      <viewAttribute id="GESDLV"/>
+      <viewAttribute id="GEADLV"/>
+      <viewAttribute id="GEMDLV"/>
+      <viewAttribute id="GEJDLV"/>
+      <viewAttribute id="GESDLC"/>
+      <viewAttribute id="GEADLC"/>
+      <viewAttribute id="GEMDLC"/>
+      <viewAttribute id="GEJDLC"/>
+      <viewAttribute id="GESDOR"/>
+      <viewAttribute id="GEADOR"/>
+      <viewAttribute id="GEMDOR"/>
+      <viewAttribute id="GEJDOR"/>
+      <viewAttribute id="GETGDI"/>
+      <viewAttribute id="GETGBL"/>
+      <viewAttribute id="GECMBG"/>
+      <viewAttribute id="GETBDO"/>
+      <viewAttribute id="GESDOU"/>
+      <viewAttribute id="GEADOU"/>
+      <viewAttribute id="GEMDOU"/>
+      <viewAttribute id="GEJDOU"/>
+      <viewAttribute id="GEHDOU"/>
+      <viewAttribute id="GETBST"/>
+      <viewAttribute id="GESSTA"/>
+      <viewAttribute id="GEASTA"/>
+      <viewAttribute id="GEMSTA"/>
+      <viewAttribute id="GEJSTA"/>
+      <viewAttribute id="GEHSTA"/>
+      <viewAttribute id="GETBCT"/>
+      <viewAttribute id="GETBRC"/>
+      <viewAttribute id="GETBEM"/>
+      <viewAttribute id="GETGIN"/>
+      <viewAttribute id="GECDP1"/>
+      <viewAttribute id="GENANR"/>
+      <viewAttribute id="GENUMR"/>
+      <viewAttribute id="GENLIR"/>
+      <viewAttribute id="GENAPL"/>
+      <viewAttribute id="GENPRL"/>
+      <viewAttribute id="GENOBJ"/>
+      <viewAttribute id="GENCOM"/>
+      <viewAttribute id="GESCRE"/>
+      <viewAttribute id="GEACRE"/>
+      <viewAttribute id="GEMCRE"/>
+      <viewAttribute id="GEJCRE"/>
+      <viewAttribute id="GEHCRE"/>
+      <viewAttribute id="GECPCR"/>
+      <viewAttribute id="CREATED_AT"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="GELOT2_MN_CHECK" datatype="INTEGER" expressionLanguage="SQL">
+        <formula>case when trim(&quot;GELOT2&quot;)='' or &quot;GELOT2&quot; is NULL then 1 else 0 end </formula>
+      </calculatedViewAttribute>
+      <calculatedViewAttribute id="CC_GECFOU" datatype="NVARCHAR" length="80" expressionLanguage="SQL">
+        <formula>trim(UPPER(&quot;GECFOU&quot;))</formula>
+      </calculatedViewAttribute>
+      <calculatedViewAttribute id="GECFOU_MN_CHECK" datatype="INTEGER" expressionLanguage="SQL">
+        <formula>case when trim(&quot;GECFOU&quot;)='' or &quot;GECFOU&quot; is NULL then 1 else 0 end</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="Reflex_Src"/>
+  
+    <filter>trim(UPPER(&quot;GECDPO&quot;))='P01'</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_1" cardinality="CN_N" joinType="leftOuter">
+    <viewAttributes>
+      <viewAttribute id="GECACT"/>
+      <viewAttribute id="GENGEI"/>
+      <viewAttribute id="GENIGE"/>
+      <viewAttribute id="GECDPO"/>
+      <viewAttribute id="GENSUP"/>
+      <viewAttribute id="GENCOL"/>
+      <viewAttribute id="GECART"/>
+      <viewAttribute id="GECVLA"/>
+      <viewAttribute id="GECPRP"/>
+      <viewAttribute id="GECQAL"/>
+      <viewAttribute id="GECTST"/>
+      <viewAttribute id="GEQGEI"/>
+      <viewAttribute id="GEPNGE"/>
+      <viewAttribute id="GEPBGE"/>
+      <viewAttribute id="GEPRGE"/>
+      <viewAttribute id="GEMTGE"/>
+      <viewAttribute id="GECDES"/>
+      <viewAttribute id="GECFDS"/>
+      <viewAttribute id="GERRSO"/>
+      <viewAttribute id="GECDOR"/>
+      <viewAttribute id="GERODP"/>
+      <viewAttribute id="GETDJG"/>
+      <viewAttribute id="GECFOU"/>
+      <viewAttribute id="GECDPR"/>
+      <viewAttribute id="GENANN"/>
+      <viewAttribute id="GENREC"/>
+      <viewAttribute id="GELOTF"/>
+      <viewAttribute id="GELOT2"/>
+      <viewAttribute id="GELOT3"/>
+      <viewAttribute id="GESFAB"/>
+      <viewAttribute id="GEAFAB"/>
+      <viewAttribute id="GEMFAB"/>
+      <viewAttribute id="GEJFAB"/>
+      <viewAttribute id="GEHFAB"/>
+      <viewAttribute id="GESREG"/>
+      <viewAttribute id="GEAREG"/>
+      <viewAttribute id="GEMREG"/>
+      <viewAttribute id="GEJREG"/>
+      <viewAttribute id="GEHERE"/>
+      <viewAttribute id="GESDLU"/>
+      <viewAttribute id="GEADLU"/>
+      <viewAttribute id="GEMDLU"/>
+      <viewAttribute id="GEJDLU"/>
+      <viewAttribute id="GESDLV"/>
+      <viewAttribute id="GEADLV"/>
+      <viewAttribute id="GEMDLV"/>
+      <viewAttribute id="GEJDLV"/>
+      <viewAttribute id="GESDLC"/>
+      <viewAttribute id="GEADLC"/>
+      <viewAttribute id="GEMDLC"/>
+      <viewAttribute id="GEJDLC"/>
+      <viewAttribute id="GESDOR"/>
+      <viewAttribute id="GEADOR"/>
+      <viewAttribute id="GEMDOR"/>
+      <viewAttribute id="GEJDOR"/>
+      <viewAttribute id="GETGDI"/>
+      <viewAttribute id="GETGBL"/>
+      <viewAttribute id="GECMBG"/>
+      <viewAttribute id="GETBDO"/>
+      <viewAttribute id="GESDOU"/>
+      <viewAttribute id="GEADOU"/>
+      <viewAttribute id="GEMDOU"/>
+      <viewAttribute id="GEJDOU"/>
+      <viewAttribute id="GEHDOU"/>
+      <viewAttribute id="GETBST"/>
+      <viewAttribute id="GESSTA"/>
+      <viewAttribute id="GEASTA"/>
+      <viewAttribute id="GEMSTA"/>
+      <viewAttribute id="GEJSTA"/>
+      <viewAttribute id="GEHSTA"/>
+      <viewAttribute id="GETBCT"/>
+      <viewAttribute id="GETBRC"/>
+      <viewAttribute id="GETBEM"/>
+      <viewAttribute id="GETGIN"/>
+      <viewAttribute id="GECDP1"/>
+      <viewAttribute id="GENANR"/>
+      <viewAttribute id="GENUMR"/>
+      <viewAttribute id="GENLIR"/>
+      <viewAttribute id="GENAPL"/>
+      <viewAttribute id="GENPRL"/>
+      <viewAttribute id="GENOBJ"/>
+      <viewAttribute id="GENCOM"/>
+      <viewAttribute id="GESCRE"/>
+      <viewAttribute id="GEACRE"/>
+      <viewAttribute id="GEMCRE"/>
+      <viewAttribute id="GEJCRE"/>
+      <viewAttribute id="GEHCRE"/>
+      <viewAttribute id="GECPCR"/>
+      <viewAttribute id="CREATED_AT"/>
+      <viewAttribute id="GELOT2_MN_CHECK"/>
+      <viewAttribute id="CC_GECFOU"/>
+      <viewAttribute id="GECFOU_MN_CHECK"/>
+      <viewAttribute id="LIFNR"/>
+      <viewAttribute id="CC_ALTKN"/>
+      <viewAttribute hidden="true" id="JOIN$CC_GECFOU$CC_ALTKN"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="SRC">
+      <mapping xsi:type="Calculation:AttributeMapping" target="GECACT" source="GECACT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GENGEI" source="GENGEI"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GENIGE" source="GENIGE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GECDPO" source="GECDPO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GENSUP" source="GENSUP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GENCOL" source="GENCOL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GECART" source="GECART"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GECVLA" source="GECVLA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GECPRP" source="GECPRP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GECQAL" source="GECQAL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GECTST" source="GECTST"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEQGEI" source="GEQGEI"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEPNGE" source="GEPNGE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEPBGE" source="GEPBGE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEPRGE" source="GEPRGE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEMTGE" source="GEMTGE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GECDES" source="GECDES"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GECFDS" source="GECFDS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GERRSO" source="GERRSO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GECDOR" source="GECDOR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GERODP" source="GERODP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GETDJG" source="GETDJG"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GECFOU" source="GECFOU"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GECDPR" source="GECDPR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GENANN" source="GENANN"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GENREC" source="GENREC"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GELOTF" source="GELOTF"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GELOT2" source="GELOT2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GELOT3" source="GELOT3"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GESFAB" source="GESFAB"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEAFAB" source="GEAFAB"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEMFAB" source="GEMFAB"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEJFAB" source="GEJFAB"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEHFAB" source="GEHFAB"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GESREG" source="GESREG"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEAREG" source="GEAREG"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEMREG" source="GEMREG"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEJREG" source="GEJREG"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEHERE" source="GEHERE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GESDLU" source="GESDLU"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEADLU" source="GEADLU"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEMDLU" source="GEMDLU"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEJDLU" source="GEJDLU"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GESDLV" source="GESDLV"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEADLV" source="GEADLV"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEMDLV" source="GEMDLV"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEJDLV" source="GEJDLV"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GESDLC" source="GESDLC"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEADLC" source="GEADLC"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEMDLC" source="GEMDLC"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEJDLC" source="GEJDLC"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GESDOR" source="GESDOR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEADOR" source="GEADOR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEMDOR" source="GEMDOR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEJDOR" source="GEJDOR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GETGDI" source="GETGDI"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GETGBL" source="GETGBL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GECMBG" source="GECMBG"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GETBDO" source="GETBDO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GESDOU" source="GESDOU"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEADOU" source="GEADOU"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEMDOU" source="GEMDOU"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEJDOU" source="GEJDOU"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEHDOU" source="GEHDOU"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GETBST" source="GETBST"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GESSTA" source="GESSTA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEASTA" source="GEASTA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEMSTA" source="GEMSTA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEJSTA" source="GEJSTA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEHSTA" source="GEHSTA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GETBCT" source="GETBCT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GETBRC" source="GETBRC"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GETBEM" source="GETBEM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GETGIN" source="GETGIN"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GECDP1" source="GECDP1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GENANR" source="GENANR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GENUMR" source="GENUMR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GENLIR" source="GENLIR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GENAPL" source="GENAPL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GENPRL" source="GENPRL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GENOBJ" source="GENOBJ"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GENCOM" source="GENCOM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GESCRE" source="GESCRE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEACRE" source="GEACRE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEMCRE" source="GEMCRE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEJCRE" source="GEJCRE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GEHCRE" source="GEHCRE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GECPCR" source="GECPCR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="CREATED_AT" source="CREATED_AT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GELOT2_MN_CHECK" source="GELOT2_MN_CHECK"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="CC_GECFOU" source="CC_GECFOU"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="GECFOU_MN_CHECK" source="GECFOU_MN_CHECK"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$CC_GECFOU$CC_ALTKN" source="CC_GECFOU"/>
+    </input>
+    <input node="LFB1">
+      <mapping xsi:type="Calculation:AttributeMapping" target="LIFNR" source="LIFNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="CC_ALTKN" source="CC_ALTKN"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$CC_GECFOU$CC_ALTKN" source="CC_ALTKN"/>
+    </input>
+    <joinAttribute name="JOIN$CC_GECFOU$CC_ALTKN"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_4">
+    <viewAttributes>
+      <viewAttribute id="GECACT"/>
+      <viewAttribute id="GENGEI"/>
+      <viewAttribute id="GENIGE"/>
+      <viewAttribute id="GECDPO"/>
+      <viewAttribute id="GENSUP"/>
+      <viewAttribute id="GENCOL"/>
+      <viewAttribute id="GECART"/>
+      <viewAttribute id="GECVLA"/>
+      <viewAttribute id="GECPRP"/>
+      <viewAttribute id="GECQAL"/>
+      <viewAttribute id="GECTST"/>
+      <viewAttribute id="GEQGEI"/>
+      <viewAttribute id="GEPNGE"/>
+      <viewAttribute id="GEPBGE"/>
+      <viewAttribute id="GEPRGE"/>
+      <viewAttribute id="GEMTGE"/>
+      <viewAttribute id="GECDES"/>
+      <viewAttribute id="GECFDS"/>
+      <viewAttribute id="GERRSO"/>
+      <viewAttribute id="GECDOR"/>
+      <viewAttribute id="GERODP"/>
+      <viewAttribute id="GETDJG"/>
+      <viewAttribute id="GECFOU"/>
+      <viewAttribute id="GECDPR"/>
+      <viewAttribute id="GENANN"/>
+      <viewAttribute id="GENREC"/>
+      <viewAttribute id="GELOTF"/>
+      <viewAttribute id="GELOT2"/>
+      <viewAttribute id="GELOT3"/>
+      <viewAttribute id="GESFAB"/>
+      <viewAttribute id="GEAFAB"/>
+      <viewAttribute id="GEMFAB"/>
+      <viewAttribute id="GEJFAB"/>
+      <viewAttribute id="GEHFAB"/>
+      <viewAttribute id="GESREG"/>
+      <viewAttribute id="GEAREG"/>
+      <viewAttribute id="GEMREG"/>
+      <viewAttribute id="GEJREG"/>
+      <viewAttribute id="GEHERE"/>
+      <viewAttribute id="GESDLU"/>
+      <viewAttribute id="GEADLU"/>
+      <viewAttribute id="GEMDLU"/>
+      <viewAttribute id="GEJDLU"/>
+      <viewAttribute id="GESDLV"/>
+      <viewAttribute id="GEADLV"/>
+      <viewAttribute id="GEMDLV"/>
+      <viewAttribute id="GEJDLV"/>
+      <viewAttribute id="GESDLC"/>
+      <viewAttribute id="GEADLC"/>
+      <viewAttribute id="GEMDLC"/>
+      <viewAttribute id="GEJDLC"/>
+      <viewAttribute id="GESDOR"/>
+      <viewAttribute id="GEADOR"/>
+      <viewAttribute id="GEMDOR"/>
+      <viewAttribute id="GEJDOR"/>
+      <viewAttribute id="GETGDI"/>
+      <viewAttribute id="GETGBL"/>
+      <viewAttribute id="GECMBG"/>
+      <viewAttribute id="GETBDO"/>
+      <viewAttribute id="GESDOU"/>
+      <viewAttribute id="GEADOU"/>
+      <viewAttribute id="GEMDOU"/>
+      <viewAttribute id="GEJDOU"/>
+      <viewAttribute id="GEHDOU"/>
+      <viewAttribute id="GETBST"/>
+      <viewAttribute id="GESSTA"/>
+      <viewAttribute id="GEASTA"/>
+      <viewAttribute id="GEMSTA"/>
+      <viewAttribute id="GEJSTA"/>
+      <viewAttribute id="GEHSTA"/>
+      <viewAttribute id="GETBCT"/>
+      <viewAttribute id="GETBRC"/>
+      <viewAttribute id="GETBEM"/>
+      <viewAttribute id="GETGIN"/>
+      <viewAttribute id="GECDP1"/>
+      <viewAttribute id="GENANR"/>
+      <viewAttribute id="GENUMR"/>
+      <viewAttribute id="GENLIR"/>
+      <viewAttribute id="GENAPL"/>
+      <viewAttribute id="GENPRL"/>
+      <viewAttribute id="GENOBJ"/>
+      <viewAttribute id="GENCOM"/>
+      <viewAttribute id="GESCRE"/>
+      <viewAttribute id="GEACRE"/>
+      <viewAttribute id="GEMCRE"/>
+      <viewAttribute id="GEJCRE"/>
+      <viewAttribute id="GEHCRE"/>
+      <viewAttribute id="GECPCR"/>
+      <viewAttribute id="CREATED_AT"/>
+      <viewAttribute id="GELOT2_MN_CHECK"/>
+      <viewAttribute id="CC_GECFOU"/>
+      <viewAttribute id="GECFOU_MN_CHECK"/>
+      <viewAttribute id="LIFNR"/>
+      <viewAttribute id="CC_ALTKN"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Join_1"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:RankView" id="Rank_1">
+    <viewAttributes>
+      <viewAttribute id="GECACT"/>
+      <viewAttribute id="GENGEI"/>
+      <viewAttribute id="GENIGE"/>
+      <viewAttribute id="GECDPO"/>
+      <viewAttribute id="GENSUP"/>
+      <viewAttribute id="GENCOL"/>
+      <viewAttribute id="GECART"/>
+      <viewAttribute id="GECVLA"/>
+      <viewAttribute id="GECPRP"/>
+      <viewAttribute id="GECQAL"/>
+      <viewAttribute id="GECTST"/>
+      <viewAttribute id="GEQGEI"/>
+      <viewAttribute id="GEPNGE"/>
+      <viewAttribute id="GEPBGE"/>
+      <viewAttribute id="GEPRGE"/>
+      <viewAttribute id="GEMTGE"/>
+      <viewAttribute id="GECDES"/>
+      <viewAttribute id="GECFDS"/>
+      <viewAttribute id="GERRSO"/>
+      <viewAttribute id="GECDOR"/>
+      <viewAttribute id="GERODP"/>
+      <viewAttribute id="GETDJG"/>
+      <viewAttribute id="GECFOU"/>
+      <viewAttribute id="GECDPR"/>
+      <viewAttribute id="GENANN"/>
+      <viewAttribute id="GENREC"/>
+      <viewAttribute id="GELOTF"/>
+      <viewAttribute id="GELOT2"/>
+      <viewAttribute id="GELOT3"/>
+      <viewAttribute id="GESFAB"/>
+      <viewAttribute id="GEAFAB"/>
+      <viewAttribute id="GEMFAB"/>
+      <viewAttribute id="GEJFAB"/>
+      <viewAttribute id="GEHFAB"/>
+      <viewAttribute id="GESREG"/>
+      <viewAttribute id="GEAREG"/>
+      <viewAttribute id="GEMREG"/>
+      <viewAttribute id="GEJREG"/>
+      <viewAttribute id="GEHERE"/>
+      <viewAttribute id="GESDLU"/>
+      <viewAttribute id="GEADLU"/>
+      <viewAttribute id="GEMDLU"/>
+      <viewAttribute id="GEJDLU"/>
+      <viewAttribute id="GESDLV"/>
+      <viewAttribute id="GEADLV"/>
+      <viewAttribute id="GEMDLV"/>
+      <viewAttribute id="GEJDLV"/>
+      <viewAttribute id="GESDLC"/>
+      <viewAttribute id="GEADLC"/>
+      <viewAttribute id="GEMDLC"/>
+      <viewAttribute id="GEJDLC"/>
+      <viewAttribute id="GESDOR"/>
+      <viewAttribute id="GEADOR"/>
+      <viewAttribute id="GEMDOR"/>
+      <viewAttribute id="GEJDOR"/>
+      <viewAttribute id="GETGDI"/>
+      <viewAttribute id="GETGBL"/>
+      <viewAttribute id="GECMBG"/>
+      <viewAttribute id="GETBDO"/>
+      <viewAttribute id="GESDOU"/>
+      <viewAttribute id="GEADOU"/>
+      <viewAttribute id="GEMDOU"/>
+      <viewAttribute id="GEJDOU"/>
+      <viewAttribute id="GEHDOU"/>
+      <viewAttribute id="GETBST"/>
+      <viewAttribute id="GESSTA"/>
+      <viewAttribute id="GEASTA"/>
+      <viewAttribute id="GEMSTA"/>
+      <viewAttribute id="GEJSTA"/>
+      <viewAttribute id="GEHSTA"/>
+      <viewAttribute id="GETBCT"/>
+      <viewAttribute id="GETBRC"/>
+      <viewAttribute id="GETBEM"/>
+      <viewAttribute id="GETGIN"/>
+      <viewAttribute id="GECDP1"/>
+      <viewAttribute id="GENANR"/>
+      <viewAttribute id="GENUMR"/>
+      <viewAttribute id="GENLIR"/>
+      <viewAttribute id="GENAPL"/>
+      <viewAttribute id="GENPRL"/>
+      <viewAttribute id="GENOBJ"/>
+      <viewAttribute id="GENCOM"/>
+      <viewAttribute id="GESCRE"/>
+      <viewAttribute id="GEACRE"/>
+      <viewAttribute id="GEMCRE"/>
+      <viewAttribute id="GEJCRE"/>
+      <viewAttribute id="GEHCRE"/>
+      <viewAttribute id="GECPCR"/>
+      <viewAttribute id="CREATED_AT"/>
+      <viewAttribute id="GELOT2_MN_CHECK"/>
+      <viewAttribute id="CC_GECFOU"/>
+      <viewAttribute id="GECFOU_MN_CHECK"/>
+      <viewAttribute id="LIFNR"/>
+      <viewAttribute id="CC_ALTKN"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_4"/>
+    <rankingFilter type="RANK" offsetReference="FRONT" dynamicPartitionAttributes="false">
+      <partitionViewAttributeName id="GENSUP"/>
+      <order byViewAttributeName="GENSUP" direction="ASC"/>
+      <rankThreshold>
+        <value>5000000</value>
+      </rankThreshold>
+      <rankViewAttributeName>Rank_Column</rankViewAttributeName>
+    </rankingFilter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_1">
+    <viewAttributes>
+      <viewAttribute id="GECACT"/>
+      <viewAttribute id="GENGEI"/>
+      <viewAttribute id="GENIGE"/>
+      <viewAttribute id="GECDPO"/>
+      <viewAttribute id="GENSUP"/>
+      <viewAttribute id="GENCOL"/>
+      <viewAttribute id="GECART"/>
+      <viewAttribute id="GECVLA"/>
+      <viewAttribute id="GECPRP"/>
+      <viewAttribute id="GECQAL"/>
+      <viewAttribute id="GECTST"/>
+      <viewAttribute id="GEQGEI"/>
+      <viewAttribute id="GEPNGE"/>
+      <viewAttribute id="GEPBGE"/>
+      <viewAttribute id="GEPRGE"/>
+      <viewAttribute id="GEMTGE"/>
+      <viewAttribute id="GECDES"/>
+      <viewAttribute id="GECFDS"/>
+      <viewAttribute id="GERRSO"/>
+      <viewAttribute id="GECDOR"/>
+      <viewAttribute id="GERODP"/>
+      <viewAttribute id="GETDJG"/>
+      <viewAttribute id="GECFOU"/>
+      <viewAttribute id="GECDPR"/>
+      <viewAttribute id="GENANN"/>
+      <viewAttribute id="GENREC"/>
+      <viewAttribute id="GELOTF"/>
+      <viewAttribute id="GELOT2"/>
+      <viewAttribute id="GELOT3"/>
+      <viewAttribute id="GESFAB"/>
+      <viewAttribute id="GEAFAB"/>
+      <viewAttribute id="GEMFAB"/>
+      <viewAttribute id="GEJFAB"/>
+      <viewAttribute id="GEHFAB"/>
+      <viewAttribute id="GESREG"/>
+      <viewAttribute id="GEAREG"/>
+      <viewAttribute id="GEMREG"/>
+      <viewAttribute id="GEJREG"/>
+      <viewAttribute id="GEHERE"/>
+      <viewAttribute id="GESDLU"/>
+      <viewAttribute id="GEADLU"/>
+      <viewAttribute id="GEMDLU"/>
+      <viewAttribute id="GEJDLU"/>
+      <viewAttribute id="GESDLV"/>
+      <viewAttribute id="GEADLV"/>
+      <viewAttribute id="GEMDLV"/>
+      <viewAttribute id="GEJDLV"/>
+      <viewAttribute id="GESDLC"/>
+      <viewAttribute id="GEADLC"/>
+      <viewAttribute id="GEMDLC"/>
+      <viewAttribute id="GEJDLC"/>
+      <viewAttribute id="GESDOR"/>
+      <viewAttribute id="GEADOR"/>
+      <viewAttribute id="GEMDOR"/>
+      <viewAttribute id="GEJDOR"/>
+      <viewAttribute id="GETGDI"/>
+      <viewAttribute id="GETGBL"/>
+      <viewAttribute id="GECMBG"/>
+      <viewAttribute id="GETBDO"/>
+      <viewAttribute id="GESDOU"/>
+      <viewAttribute id="GEADOU"/>
+      <viewAttribute id="GEMDOU"/>
+      <viewAttribute id="GEJDOU"/>
+      <viewAttribute id="GEHDOU"/>
+      <viewAttribute id="GETBST"/>
+      <viewAttribute id="GESSTA"/>
+      <viewAttribute id="GEASTA"/>
+      <viewAttribute id="GEMSTA"/>
+      <viewAttribute id="GEJSTA"/>
+      <viewAttribute id="GEHSTA"/>
+      <viewAttribute id="GETBCT"/>
+      <viewAttribute id="GETBRC"/>
+      <viewAttribute id="GETBEM"/>
+      <viewAttribute id="GETGIN"/>
+      <viewAttribute id="GECDP1"/>
+      <viewAttribute id="GENANR"/>
+      <viewAttribute id="GENUMR"/>
+      <viewAttribute id="GENLIR"/>
+      <viewAttribute id="GENAPL"/>
+      <viewAttribute id="GENPRL"/>
+      <viewAttribute id="GENOBJ"/>
+      <viewAttribute id="GENCOM"/>
+      <viewAttribute id="GESCRE"/>
+      <viewAttribute id="GEACRE"/>
+      <viewAttribute id="GEMCRE"/>
+      <viewAttribute id="GEJCRE"/>
+      <viewAttribute id="GEHCRE"/>
+      <viewAttribute id="GECPCR"/>
+      <viewAttribute id="CREATED_AT"/>
+      <viewAttribute id="GELOT2_MN_CHECK"/>
+      <viewAttribute id="CC_GECFOU"/>
+      <viewAttribute id="GECFOU_MN_CHECK"/>
+      <viewAttribute id="LIFNR"/>
+      <viewAttribute id="CC_ALTKN"/>
+    
+      <viewAttribute id="Rank_Column"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="S4_LIFNR" datatype="NVARCHAR" length="80" expressionLanguage="SQL">
+        <formula>case when &quot;CC_GECFOU&quot;=&quot;CC_ALTKN&quot; then &quot;LIFNR&quot; else '' end
+</formula>
+      </calculatedViewAttribute>
+    
+      <calculatedViewAttribute id="GEQGEI_BR_CHECK" datatype="INTEGER" expressionLanguage="SQL">
+    
+        <formula>case when &quot;GEQGEI&quot;=0 or &quot;GEQGEI&quot; is null then 1 else 0 end</formula>
+    
+      </calculatedViewAttribute>
+      <calculatedViewAttribute id="GELOTF_MN_CHECK" datatype="INTEGER" expressionLanguage="SQL">
+        <formula>case when trim(&quot;GELOTF&quot;)='' or &quot;GELOTF&quot; is null then 1 else 0 end</formula>
+      </calculatedViewAttribute>
+      <calculatedViewAttribute id="GELOTF_BR_CHECK" datatype="INTEGER" expressionLanguage="SQL">
+        <formula>case when trim(UPPER(&quot;GELOTF&quot;)) in ('STD','1','2','3','4','5') then 0 else 1 end </formula>
+      </calculatedViewAttribute>
+      <calculatedViewAttribute id="GENSUP_MN_CHECK" datatype="INTEGER" expressionLanguage="SQL">
+        <formula>case when trim(&quot;GENSUP&quot;) ='' or &quot;GENSUP&quot; is null then 1 else 0 end </formula>
+      </calculatedViewAttribute>
+      <calculatedViewAttribute id="GENSUP_BR_CHECK" datatype="INTEGER" expressionLanguage="SQL">
+        <formula>case when &quot;Rank_Column&quot;&lt;&gt;1 then 1 else 0 end </formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="Rank_1"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_2">
+    <viewAttributes>
+      <viewAttribute id="GECACT"/>
+      <viewAttribute id="GENGEI"/>
+      <viewAttribute id="GENIGE"/>
+      <viewAttribute id="GECDPO"/>
+      <viewAttribute id="GENSUP"/>
+      <viewAttribute id="GENCOL"/>
+      <viewAttribute id="GECART"/>
+      <viewAttribute id="GECVLA"/>
+      <viewAttribute id="GECPRP"/>
+      <viewAttribute id="GECQAL"/>
+      <viewAttribute id="GECTST"/>
+      <viewAttribute id="GEQGEI"/>
+      <viewAttribute id="GEPNGE"/>
+      <viewAttribute id="GEPBGE"/>
+      <viewAttribute id="GEPRGE"/>
+      <viewAttribute id="GEMTGE"/>
+      <viewAttribute id="GECDES"/>
+      <viewAttribute id="GECFDS"/>
+      <viewAttribute id="GERRSO"/>
+      <viewAttribute id="GECDOR"/>
+      <viewAttribute id="GERODP"/>
+      <viewAttribute id="GETDJG"/>
+      <viewAttribute id="GECFOU"/>
+      <viewAttribute id="GECDPR"/>
+      <viewAttribute id="GENANN"/>
+      <viewAttribute id="GENREC"/>
+      <viewAttribute id="GELOTF"/>
+      <viewAttribute id="GELOT2"/>
+      <viewAttribute id="GELOT3"/>
+      <viewAttribute id="GESFAB"/>
+      <viewAttribute id="GEAFAB"/>
+      <viewAttribute id="GEMFAB"/>
+      <viewAttribute id="GEJFAB"/>
+      <viewAttribute id="GEHFAB"/>
+      <viewAttribute id="GESREG"/>
+      <viewAttribute id="GEAREG"/>
+      <viewAttribute id="GEMREG"/>
+      <viewAttribute id="GEJREG"/>
+      <viewAttribute id="GEHERE"/>
+      <viewAttribute id="GESDLU"/>
+      <viewAttribute id="GEADLU"/>
+      <viewAttribute id="GEMDLU"/>
+      <viewAttribute id="GEJDLU"/>
+      <viewAttribute id="GESDLV"/>
+      <viewAttribute id="GEADLV"/>
+      <viewAttribute id="GEMDLV"/>
+      <viewAttribute id="GEJDLV"/>
+      <viewAttribute id="GESDLC"/>
+      <viewAttribute id="GEADLC"/>
+      <viewAttribute id="GEMDLC"/>
+      <viewAttribute id="GEJDLC"/>
+      <viewAttribute id="GESDOR"/>
+      <viewAttribute id="GEADOR"/>
+      <viewAttribute id="GEMDOR"/>
+      <viewAttribute id="GEJDOR"/>
+      <viewAttribute id="GETGDI"/>
+      <viewAttribute id="GETGBL"/>
+      <viewAttribute id="GECMBG"/>
+      <viewAttribute id="GETBDO"/>
+      <viewAttribute id="GESDOU"/>
+      <viewAttribute id="GEADOU"/>
+      <viewAttribute id="GEMDOU"/>
+      <viewAttribute id="GEJDOU"/>
+      <viewAttribute id="GEHDOU"/>
+      <viewAttribute id="GETBST"/>
+      <viewAttribute id="GESSTA"/>
+      <viewAttribute id="GEASTA"/>
+      <viewAttribute id="GEMSTA"/>
+      <viewAttribute id="GEJSTA"/>
+      <viewAttribute id="GEHSTA"/>
+      <viewAttribute id="GETBCT"/>
+      <viewAttribute id="GETBRC"/>
+      <viewAttribute id="GETBEM"/>
+      <viewAttribute id="GETGIN"/>
+      <viewAttribute id="GECDP1"/>
+      <viewAttribute id="GENANR"/>
+      <viewAttribute id="GENUMR"/>
+      <viewAttribute id="GENLIR"/>
+      <viewAttribute id="GENAPL"/>
+      <viewAttribute id="GENPRL"/>
+      <viewAttribute id="GENOBJ"/>
+      <viewAttribute id="GENCOM"/>
+      <viewAttribute id="GESCRE"/>
+      <viewAttribute id="GEACRE"/>
+      <viewAttribute id="GEMCRE"/>
+      <viewAttribute id="GEJCRE"/>
+      <viewAttribute id="GEHCRE"/>
+      <viewAttribute id="GECPCR"/>
+      <viewAttribute id="CREATED_AT"/>
+      <viewAttribute id="GELOT2_MN_CHECK"/>
+      <viewAttribute id="CC_GECFOU"/>
+      <viewAttribute id="GECFOU_MN_CHECK"/>
+      <viewAttribute id="LIFNR"/>
+      <viewAttribute id="CC_ALTKN"/>
+      <viewAttribute id="S4_LIFNR"/>
+    
+      <viewAttribute id="GEQGEI_BR_CHECK"/>
+      <viewAttribute id="GELOTF_MN_CHECK"/>
+      <viewAttribute id="GELOTF_BR_CHECK"/>
+      <viewAttribute id="GENSUP_MN_CHECK"/>
+      <viewAttribute id="GENSUP_BR_CHECK"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="LIFNR_BR_CHECK" datatype="INTEGER" expressionLanguage="SQL">
+        <formula>case when &quot;S4_LIFNR&quot;='' then 1 else 0 end </formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="Projection_1"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_3">
+    <viewAttributes>
+      <viewAttribute id="GECACT"/>
+      <viewAttribute id="GENGEI"/>
+      <viewAttribute id="GENIGE"/>
+      <viewAttribute id="GECDPO"/>
+      <viewAttribute id="GENSUP"/>
+      <viewAttribute id="GENCOL"/>
+      <viewAttribute id="GECART"/>
+      <viewAttribute id="GECVLA"/>
+      <viewAttribute id="GECPRP"/>
+      <viewAttribute id="GECQAL"/>
+      <viewAttribute id="GECTST"/>
+      <viewAttribute id="GEQGEI"/>
+      <viewAttribute id="GEPNGE"/>
+      <viewAttribute id="GEPBGE"/>
+      <viewAttribute id="GEPRGE"/>
+      <viewAttribute id="GEMTGE"/>
+      <viewAttribute id="GECDES"/>
+      <viewAttribute id="GECFDS"/>
+      <viewAttribute id="GERRSO"/>
+      <viewAttribute id="GECDOR"/>
+      <viewAttribute id="GERODP"/>
+      <viewAttribute id="GETDJG"/>
+      <viewAttribute id="GECFOU"/>
+      <viewAttribute id="GECDPR"/>
+      <viewAttribute id="GENANN"/>
+      <viewAttribute id="GENREC"/>
+      <viewAttribute id="GELOTF"/>
+      <viewAttribute id="GELOT2"/>
+      <viewAttribute id="GELOT3"/>
+      <viewAttribute id="GESFAB"/>
+      <viewAttribute id="GEAFAB"/>
+      <viewAttribute id="GEMFAB"/>
+      <viewAttribute id="GEJFAB"/>
+      <viewAttribute id="GEHFAB"/>
+      <viewAttribute id="GESREG"/>
+      <viewAttribute id="GEAREG"/>
+      <viewAttribute id="GEMREG"/>
+      <viewAttribute id="GEJREG"/>
+      <viewAttribute id="GEHERE"/>
+      <viewAttribute id="GESDLU"/>
+      <viewAttribute id="GEADLU"/>
+      <viewAttribute id="GEMDLU"/>
+      <viewAttribute id="GEJDLU"/>
+      <viewAttribute id="GESDLV"/>
+      <viewAttribute id="GEADLV"/>
+      <viewAttribute id="GEMDLV"/>
+      <viewAttribute id="GEJDLV"/>
+      <viewAttribute id="GESDLC"/>
+      <viewAttribute id="GEADLC"/>
+      <viewAttribute id="GEMDLC"/>
+      <viewAttribute id="GEJDLC"/>
+      <viewAttribute id="GESDOR"/>
+      <viewAttribute id="GEADOR"/>
+      <viewAttribute id="GEMDOR"/>
+      <viewAttribute id="GEJDOR"/>
+      <viewAttribute id="GETGDI"/>
+      <viewAttribute id="GETGBL"/>
+      <viewAttribute id="GECMBG"/>
+      <viewAttribute id="GETBDO"/>
+      <viewAttribute id="GESDOU"/>
+      <viewAttribute id="GEADOU"/>
+      <viewAttribute id="GEMDOU"/>
+      <viewAttribute id="GEJDOU"/>
+      <viewAttribute id="GEHDOU"/>
+      <viewAttribute id="GETBST"/>
+      <viewAttribute id="GESSTA"/>
+      <viewAttribute id="GEASTA"/>
+      <viewAttribute id="GEMSTA"/>
+      <viewAttribute id="GEJSTA"/>
+      <viewAttribute id="GEHSTA"/>
+      <viewAttribute id="GETBCT"/>
+      <viewAttribute id="GETBRC"/>
+      <viewAttribute id="GETBEM"/>
+      <viewAttribute id="GETGIN"/>
+      <viewAttribute id="GECDP1"/>
+      <viewAttribute id="GENANR"/>
+      <viewAttribute id="GENUMR"/>
+      <viewAttribute id="GENLIR"/>
+      <viewAttribute id="GENAPL"/>
+      <viewAttribute id="GENPRL"/>
+      <viewAttribute id="GENOBJ"/>
+      <viewAttribute id="GENCOM"/>
+      <viewAttribute id="GESCRE"/>
+      <viewAttribute id="GEACRE"/>
+      <viewAttribute id="GEMCRE"/>
+      <viewAttribute id="GEJCRE"/>
+      <viewAttribute id="GEHCRE"/>
+      <viewAttribute id="GECPCR"/>
+      <viewAttribute id="CREATED_AT"/>
+      <viewAttribute id="GELOT2_MN_CHECK"/>
+      <viewAttribute id="CC_GECFOU"/>
+      <viewAttribute id="GECFOU_MN_CHECK"/>
+      <viewAttribute id="LIFNR"/>
+      <viewAttribute id="CC_ALTKN"/>
+      <viewAttribute id="S4_LIFNR"/>
+      <viewAttribute id="LIFNR_BR_CHECK"/>
+    
+      <viewAttribute id="GEQGEI_BR_CHECK"/>
+      <viewAttribute id="GELOTF_MN_CHECK"/>
+      <viewAttribute id="GELOTF_BR_CHECK"/>
+      <viewAttribute id="GENSUP_MN_CHECK"/>
+      <viewAttribute id="GENSUP_BR_CHECK"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="Reason" datatype="NVARCHAR" length="1300" expressionLanguage="SQL">
+        <formula>case when &quot;GELOT2_MN_CHECK&quot; =1 then 'MISIING VENDOR BATCH. ' else ',' end ||
+case when &quot;GECFOU_MN_CHECK&quot;=1 then 'MISSING_VENDOR. ' else '' end ||
+case when &quot;LIFNR_BR_CHECK&quot;=1 then 'MISSING_VENDOR in S4. ' else '' end ||
+case when &quot;GEQGEI_BR_CHECK&quot;=1 then 'Roll quantity is NULL or 0. ' else '' end||
+case when &quot;GELOTF_MN_CHECK&quot;=1 then 'Missing Nuance. ' else '' end ||
+case when &quot;GELOTF_BR_CHECK&quot;=1 then 'Invalid Nuance. ' else '' end ||
+case when &quot;GENSUP_MN_CHECK&quot;=1 then 'MISIING Roll Identifier. '  else '' end ||
+case when &quot;GENSUP_BR_CHECK&quot;=1 then 'Duplicate Roll. ' else '' end </formula>
+      </calculatedViewAttribute>
+    
+      <calculatedViewAttribute id="TechValid_Flag" datatype="NVARCHAR" length="13" expressionLanguage="SQL">
+    
+        <formula>case when &quot;GELOT2_MN_CHECK&quot;=1 or
+&quot;GECFOU_MN_CHECK&quot;=1 or 
+&quot;LIFNR_BR_CHECK&quot;=1 or
+&quot;GEQGEI_BR_CHECK&quot;=1 or 
+&quot;GELOTF_MN_CHECK&quot;=1 or
+&quot;GELOTF_BR_CHECK&quot;=1 or 
+&quot;GENSUP_MN_CHECK&quot;=1 or &quot;GENSUP_BR_CHECK&quot;=1 then 'N'
+else 'Y' end</formula>
+    
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="Projection_2"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_5">
+    <viewAttributes>
+      <viewAttribute id="GECACT"/>
+      <viewAttribute id="GENGEI"/>
+      <viewAttribute id="GENIGE"/>
+      <viewAttribute id="GECDPO"/>
+      <viewAttribute id="GENSUP"/>
+      <viewAttribute id="GENCOL"/>
+      <viewAttribute id="GECART"/>
+      <viewAttribute id="GECVLA"/>
+      <viewAttribute id="GECPRP"/>
+      <viewAttribute id="GECQAL"/>
+      <viewAttribute id="GECTST"/>
+      <viewAttribute id="GEQGEI"/>
+      <viewAttribute id="GEPNGE"/>
+      <viewAttribute id="GEPBGE"/>
+      <viewAttribute id="GEPRGE"/>
+      <viewAttribute id="GEMTGE"/>
+      <viewAttribute id="GECDES"/>
+      <viewAttribute id="GECFDS"/>
+      <viewAttribute id="GERRSO"/>
+      <viewAttribute id="GECDOR"/>
+      <viewAttribute id="GERODP"/>
+      <viewAttribute id="GETDJG"/>
+      <viewAttribute id="GECFOU"/>
+      <viewAttribute id="GECDPR"/>
+      <viewAttribute id="GENANN"/>
+      <viewAttribute id="GENREC"/>
+      <viewAttribute id="GELOTF"/>
+      <viewAttribute id="GELOT2"/>
+      <viewAttribute id="GELOT3"/>
+      <viewAttribute id="GESFAB"/>
+      <viewAttribute id="GEAFAB"/>
+      <viewAttribute id="GEMFAB"/>
+      <viewAttribute id="GEJFAB"/>
+      <viewAttribute id="GEHFAB"/>
+      <viewAttribute id="GESREG"/>
+      <viewAttribute id="GEAREG"/>
+      <viewAttribute id="GEMREG"/>
+      <viewAttribute id="GEJREG"/>
+      <viewAttribute id="GEHERE"/>
+      <viewAttribute id="GESDLU"/>
+      <viewAttribute id="GEADLU"/>
+      <viewAttribute id="GEMDLU"/>
+      <viewAttribute id="GEJDLU"/>
+      <viewAttribute id="GESDLV"/>
+      <viewAttribute id="GEADLV"/>
+      <viewAttribute id="GEMDLV"/>
+      <viewAttribute id="GEJDLV"/>
+      <viewAttribute id="GESDLC"/>
+      <viewAttribute id="GEADLC"/>
+      <viewAttribute id="GEMDLC"/>
+      <viewAttribute id="GEJDLC"/>
+      <viewAttribute id="GESDOR"/>
+      <viewAttribute id="GEADOR"/>
+      <viewAttribute id="GEMDOR"/>
+      <viewAttribute id="GEJDOR"/>
+      <viewAttribute id="GETGDI"/>
+      <viewAttribute id="GETGBL"/>
+      <viewAttribute id="GECMBG"/>
+      <viewAttribute id="GETBDO"/>
+      <viewAttribute id="GESDOU"/>
+      <viewAttribute id="GEADOU"/>
+      <viewAttribute id="GEMDOU"/>
+      <viewAttribute id="GEJDOU"/>
+      <viewAttribute id="GEHDOU"/>
+      <viewAttribute id="GETBST"/>
+      <viewAttribute id="GESSTA"/>
+      <viewAttribute id="GEASTA"/>
+      <viewAttribute id="GEMSTA"/>
+      <viewAttribute id="GEJSTA"/>
+      <viewAttribute id="GEHSTA"/>
+      <viewAttribute id="GETBCT"/>
+      <viewAttribute id="GETBRC"/>
+      <viewAttribute id="GETBEM"/>
+      <viewAttribute id="GETGIN"/>
+      <viewAttribute id="GECDP1"/>
+      <viewAttribute id="GENANR"/>
+      <viewAttribute id="GENUMR"/>
+      <viewAttribute id="GENLIR"/>
+      <viewAttribute id="GENAPL"/>
+      <viewAttribute id="GENPRL"/>
+      <viewAttribute id="GENOBJ"/>
+      <viewAttribute id="GENCOM"/>
+      <viewAttribute id="GESCRE"/>
+      <viewAttribute id="GEACRE"/>
+      <viewAttribute id="GEMCRE"/>
+      <viewAttribute id="GEJCRE"/>
+      <viewAttribute id="GEHCRE"/>
+      <viewAttribute id="GECPCR"/>
+      <viewAttribute id="CREATED_AT"/>
+      <viewAttribute id="CC_GECFOU"/>
+      <viewAttribute id="LIFNR"/>
+      <viewAttribute id="CC_ALTKN"/>
+      <viewAttribute id="S4_LIFNR"/>
+      <viewAttribute id="Reason"/>
+      <viewAttribute id="TechValid_Flag"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_3"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:AggregationView" id="Aggregation_1">
+    <viewAttributes>
+      <viewAttribute id="GECACT"/>
+      <viewAttribute id="GENGEI"/>
+      <viewAttribute id="GENIGE"/>
+      <viewAttribute id="GECDPO"/>
+      <viewAttribute id="GENSUP"/>
+      <viewAttribute id="GENCOL"/>
+      <viewAttribute id="GECART"/>
+      <viewAttribute id="GECVLA"/>
+      <viewAttribute id="GECPRP"/>
+      <viewAttribute id="GECQAL"/>
+      <viewAttribute id="GECTST"/>
+      <viewAttribute id="GEQGEI" aggregationType="sum"/>
+      <viewAttribute id="GEPNGE" aggregationType="sum"/>
+      <viewAttribute id="GEPBGE" aggregationType="sum"/>
+      <viewAttribute id="GEPRGE" aggregationType="sum"/>
+      <viewAttribute id="GEMTGE" aggregationType="sum"/>
+      <viewAttribute id="GECDES"/>
+      <viewAttribute id="GECFDS"/>
+      <viewAttribute id="GERRSO"/>
+      <viewAttribute id="GECDOR"/>
+      <viewAttribute id="GERODP"/>
+      <viewAttribute id="GETDJG"/>
+      <viewAttribute id="GECFOU"/>
+      <viewAttribute id="GECDPR"/>
+      <viewAttribute id="GENANN" aggregationType="sum"/>
+      <viewAttribute id="GENREC" aggregationType="sum"/>
+      <viewAttribute id="GELOTF"/>
+      <viewAttribute id="GELOT2"/>
+      <viewAttribute id="GELOT3"/>
+      <viewAttribute id="GESFAB" aggregationType="sum"/>
+      <viewAttribute id="GEAFAB" aggregationType="sum"/>
+      <viewAttribute id="GEMFAB" aggregationType="sum"/>
+      <viewAttribute id="GEJFAB" aggregationType="sum"/>
+      <viewAttribute id="GEHFAB" aggregationType="sum"/>
+      <viewAttribute id="GESREG" aggregationType="sum"/>
+      <viewAttribute id="GEAREG" aggregationType="sum"/>
+      <viewAttribute id="GEMREG" aggregationType="sum"/>
+      <viewAttribute id="GEJREG" aggregationType="sum"/>
+      <viewAttribute id="GEHERE" aggregationType="sum"/>
+      <viewAttribute id="GESDLU" aggregationType="sum"/>
+      <viewAttribute id="GEADLU" aggregationType="sum"/>
+      <viewAttribute id="GEMDLU" aggregationType="sum"/>
+      <viewAttribute id="GEJDLU" aggregationType="sum"/>
+      <viewAttribute id="GESDLV" aggregationType="sum"/>
+      <viewAttribute id="GEADLV" aggregationType="sum"/>
+      <viewAttribute id="GEMDLV" aggregationType="sum"/>
+      <viewAttribute id="GEJDLV" aggregationType="sum"/>
+      <viewAttribute id="GESDLC" aggregationType="sum"/>
+      <viewAttribute id="GEADLC" aggregationType="sum"/>
+      <viewAttribute id="GEMDLC" aggregationType="sum"/>
+      <viewAttribute id="GEJDLC" aggregationType="sum"/>
+      <viewAttribute id="GESDOR" aggregationType="sum"/>
+      <viewAttribute id="GEADOR" aggregationType="sum"/>
+      <viewAttribute id="GEMDOR" aggregationType="sum"/>
+      <viewAttribute id="GEJDOR" aggregationType="sum"/>
+      <viewAttribute id="GETGDI"/>
+      <viewAttribute id="GETGBL"/>
+      <viewAttribute id="GECMBG"/>
+      <viewAttribute id="GETBDO"/>
+      <viewAttribute id="GESDOU" aggregationType="sum"/>
+      <viewAttribute id="GEADOU" aggregationType="sum"/>
+      <viewAttribute id="GEMDOU" aggregationType="sum"/>
+      <viewAttribute id="GEJDOU" aggregationType="sum"/>
+      <viewAttribute id="GEHDOU" aggregationType="sum"/>
+      <viewAttribute id="GETBST"/>
+      <viewAttribute id="GESSTA" aggregationType="sum"/>
+      <viewAttribute id="GEASTA" aggregationType="sum"/>
+      <viewAttribute id="GEMSTA" aggregationType="sum"/>
+      <viewAttribute id="GEJSTA" aggregationType="sum"/>
+      <viewAttribute id="GEHSTA" aggregationType="sum"/>
+      <viewAttribute id="GETBCT"/>
+      <viewAttribute id="GETBRC"/>
+      <viewAttribute id="GETBEM"/>
+      <viewAttribute id="GETGIN"/>
+      <viewAttribute id="GECDP1"/>
+      <viewAttribute id="GENANR" aggregationType="sum"/>
+      <viewAttribute id="GENUMR" aggregationType="sum"/>
+      <viewAttribute id="GENLIR" aggregationType="sum"/>
+      <viewAttribute id="GENAPL" aggregationType="sum"/>
+      <viewAttribute id="GENPRL" aggregationType="sum"/>
+      <viewAttribute id="GENOBJ" aggregationType="sum"/>
+      <viewAttribute id="GENCOM" aggregationType="sum"/>
+      <viewAttribute id="GESCRE" aggregationType="sum"/>
+      <viewAttribute id="GEACRE" aggregationType="sum"/>
+      <viewAttribute id="GEMCRE" aggregationType="sum"/>
+      <viewAttribute id="GEJCRE" aggregationType="sum"/>
+      <viewAttribute id="GEHCRE" aggregationType="sum"/>
+      <viewAttribute id="GECPCR"/>
+      <viewAttribute id="CREATED_AT" aggregationType="min"/>
+      <viewAttribute id="CC_GECFOU"/>
+      <viewAttribute id="LIFNR"/>
+      <viewAttribute id="CC_ALTKN"/>
+      <viewAttribute id="S4_LIFNR"/>
+      <viewAttribute id="Reason"/>
+      <viewAttribute id="TechValid_Flag"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <restrictedViewAttributes/>
+    <input node="Projection_5"/>
+  </calculationView>
+</calculationViews>
+
+<logicalModel id="Aggregation_1">
+  <attributes>
+    <attribute id="GECACT" order="1" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GECACT"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GECACT"/>
+    </attribute>
+    <attribute id="GENGEI" order="2" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GENGEI"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GENGEI"/>
+    </attribute>
+    <attribute id="GENIGE" order="3" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GENIGE"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GENIGE"/>
+    </attribute>
+    <attribute id="GECDPO" order="4" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GECDPO"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GECDPO"/>
+    </attribute>
+    <attribute id="GENSUP" order="5" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GENSUP"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GENSUP"/>
+    </attribute>
+    <attribute id="GENCOL" order="6" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GENCOL"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GENCOL"/>
+    </attribute>
+    <attribute id="GECART" order="7" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GECART"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GECART"/>
+    </attribute>
+    <attribute id="GECVLA" order="8" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GECVLA"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GECVLA"/>
+    </attribute>
+    <attribute id="GECPRP" order="9" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GECPRP"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GECPRP"/>
+    </attribute>
+    <attribute id="GECQAL" order="10" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GECQAL"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GECQAL"/>
+    </attribute>
+    <attribute id="GECTST" order="11" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GECTST"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GECTST"/>
+    </attribute>
+    <attribute id="GEQGEI" order="12" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEQGEI"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEQGEI"/>
+    </attribute>
+    <attribute id="GEPNGE" order="13" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEPNGE"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEPNGE"/>
+    </attribute>
+    <attribute id="GEPBGE" order="14" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEPBGE"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEPBGE"/>
+    </attribute>
+    <attribute id="GEPRGE" order="15" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEPRGE"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEPRGE"/>
+    </attribute>
+    <attribute id="GEMTGE" order="16" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEMTGE"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEMTGE"/>
+    </attribute>
+    <attribute id="GECDES" order="17" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GECDES"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GECDES"/>
+    </attribute>
+    <attribute id="GECFDS" order="18" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GECFDS"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GECFDS"/>
+    </attribute>
+    <attribute id="GERRSO" order="19" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GERRSO"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GERRSO"/>
+    </attribute>
+    <attribute id="GECDOR" order="20" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GECDOR"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GECDOR"/>
+    </attribute>
+    <attribute id="GERODP" order="21" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GERODP"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GERODP"/>
+    </attribute>
+    <attribute id="GETDJG" order="22" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GETDJG"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GETDJG"/>
+    </attribute>
+    <attribute id="GECFOU" order="23" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GECFOU"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GECFOU"/>
+    </attribute>
+    <attribute id="GECDPR" order="24" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GECDPR"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GECDPR"/>
+    </attribute>
+    <attribute id="GENANN" order="25" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GENANN"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GENANN"/>
+    </attribute>
+    <attribute id="GENREC" order="26" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GENREC"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GENREC"/>
+    </attribute>
+    <attribute id="GELOTF" order="27" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GELOTF"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GELOTF"/>
+    </attribute>
+    <attribute id="GELOT2" order="28" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GELOT2"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GELOT2"/>
+    </attribute>
+    <attribute id="GELOT3" order="29" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GELOT3"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GELOT3"/>
+    </attribute>
+    <attribute id="GESFAB" order="30" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GESFAB"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GESFAB"/>
+    </attribute>
+    <attribute id="GEAFAB" order="31" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEAFAB"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEAFAB"/>
+    </attribute>
+    <attribute id="GEMFAB" order="32" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEMFAB"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEMFAB"/>
+    </attribute>
+    <attribute id="GEJFAB" order="33" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEJFAB"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEJFAB"/>
+    </attribute>
+    <attribute id="GEHFAB" order="34" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEHFAB"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEHFAB"/>
+    </attribute>
+    <attribute id="GESREG" order="35" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GESREG"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GESREG"/>
+    </attribute>
+    <attribute id="GEAREG" order="36" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEAREG"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEAREG"/>
+    </attribute>
+    <attribute id="GEMREG" order="37" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEMREG"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEMREG"/>
+    </attribute>
+    <attribute id="GEJREG" order="38" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEJREG"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEJREG"/>
+    </attribute>
+    <attribute id="GEHERE" order="39" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEHERE"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEHERE"/>
+    </attribute>
+    <attribute id="GESDLU" order="40" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GESDLU"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GESDLU"/>
+    </attribute>
+    <attribute id="GEADLU" order="41" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEADLU"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEADLU"/>
+    </attribute>
+    <attribute id="GEMDLU" order="42" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEMDLU"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEMDLU"/>
+    </attribute>
+    <attribute id="GEJDLU" order="43" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEJDLU"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEJDLU"/>
+    </attribute>
+    <attribute id="GESDLV" order="44" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GESDLV"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GESDLV"/>
+    </attribute>
+    <attribute id="GEADLV" order="45" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEADLV"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEADLV"/>
+    </attribute>
+    <attribute id="GEMDLV" order="46" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEMDLV"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEMDLV"/>
+    </attribute>
+    <attribute id="GEJDLV" order="47" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEJDLV"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEJDLV"/>
+    </attribute>
+    <attribute id="GESDLC" order="48" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GESDLC"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GESDLC"/>
+    </attribute>
+    <attribute id="GEADLC" order="49" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEADLC"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEADLC"/>
+    </attribute>
+    <attribute id="GEMDLC" order="50" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEMDLC"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEMDLC"/>
+    </attribute>
+    <attribute id="GEJDLC" order="51" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEJDLC"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEJDLC"/>
+    </attribute>
+    <attribute id="GESDOR" order="52" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GESDOR"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GESDOR"/>
+    </attribute>
+    <attribute id="GEADOR" order="53" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEADOR"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEADOR"/>
+    </attribute>
+    <attribute id="GEMDOR" order="54" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEMDOR"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEMDOR"/>
+    </attribute>
+    <attribute id="GEJDOR" order="55" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEJDOR"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEJDOR"/>
+    </attribute>
+    <attribute id="GETGDI" order="56" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GETGDI"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GETGDI"/>
+    </attribute>
+    <attribute id="GETGBL" order="57" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GETGBL"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GETGBL"/>
+    </attribute>
+    <attribute id="GECMBG" order="58" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GECMBG"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GECMBG"/>
+    </attribute>
+    <attribute id="GETBDO" order="59" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GETBDO"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GETBDO"/>
+    </attribute>
+    <attribute id="GESDOU" order="60" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GESDOU"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GESDOU"/>
+    </attribute>
+    <attribute id="GEADOU" order="61" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEADOU"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEADOU"/>
+    </attribute>
+    <attribute id="GEMDOU" order="62" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEMDOU"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEMDOU"/>
+    </attribute>
+    <attribute id="GEJDOU" order="63" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEJDOU"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEJDOU"/>
+    </attribute>
+    <attribute id="GEHDOU" order="64" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEHDOU"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEHDOU"/>
+    </attribute>
+    <attribute id="GETBST" order="65" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GETBST"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GETBST"/>
+    </attribute>
+    <attribute id="GESSTA" order="66" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GESSTA"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GESSTA"/>
+    </attribute>
+    <attribute id="GEASTA" order="67" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEASTA"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEASTA"/>
+    </attribute>
+    <attribute id="GEMSTA" order="68" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEMSTA"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEMSTA"/>
+    </attribute>
+    <attribute id="GEJSTA" order="69" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEJSTA"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEJSTA"/>
+    </attribute>
+    <attribute id="GEHSTA" order="70" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEHSTA"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEHSTA"/>
+    </attribute>
+    <attribute id="GETBCT" order="71" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GETBCT"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GETBCT"/>
+    </attribute>
+    <attribute id="GETBRC" order="72" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GETBRC"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GETBRC"/>
+    </attribute>
+    <attribute id="GETBEM" order="73" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GETBEM"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GETBEM"/>
+    </attribute>
+    <attribute id="GETGIN" order="74" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GETGIN"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GETGIN"/>
+    </attribute>
+    <attribute id="GECDP1" order="75" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GECDP1"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GECDP1"/>
+    </attribute>
+    <attribute id="GENANR" order="76" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GENANR"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GENANR"/>
+    </attribute>
+    <attribute id="GENUMR" order="77" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GENUMR"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GENUMR"/>
+    </attribute>
+    <attribute id="GENLIR" order="78" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GENLIR"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GENLIR"/>
+    </attribute>
+    <attribute id="GENAPL" order="79" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GENAPL"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GENAPL"/>
+    </attribute>
+    <attribute id="GENPRL" order="80" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GENPRL"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GENPRL"/>
+    </attribute>
+    <attribute id="GENOBJ" order="81" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GENOBJ"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GENOBJ"/>
+    </attribute>
+    <attribute id="GENCOM" order="82" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GENCOM"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GENCOM"/>
+    </attribute>
+    <attribute id="GESCRE" order="83" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GESCRE"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GESCRE"/>
+    </attribute>
+    <attribute id="GEACRE" order="84" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEACRE"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEACRE"/>
+    </attribute>
+    <attribute id="GEMCRE" order="85" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEMCRE"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEMCRE"/>
+    </attribute>
+    <attribute id="GEJCRE" order="86" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEJCRE"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEJCRE"/>
+    </attribute>
+    <attribute id="GEHCRE" order="87" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GEHCRE"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GEHCRE"/>
+    </attribute>
+    <attribute id="GECPCR" order="88" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GECPCR"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="GECPCR"/>
+    </attribute>
+    <attribute id="CREATED_AT" order="89" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="CREATED_AT"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="CREATED_AT"/>
+    </attribute>
+    <attribute id="CC_GECFOU" order="90" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="CC_GECFOU"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="CC_GECFOU"/>
+    </attribute>
+    <attribute id="LIFNR" order="91" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="LIFNR"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="LIFNR"/>
+    </attribute>
+    <attribute id="CC_ALTKN" order="92" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="CC_ALTKN"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="CC_ALTKN"/>
+    </attribute>
+    <attribute id="S4_LIFNR" order="93" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="S4_LIFNR"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="S4_LIFNR"/>
+    </attribute>
+    <attribute id="Reason" order="94" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Reason"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="Reason"/>
+    </attribute>
+  
+    <attribute id="TechValid_Flag" order="95" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="TechValid_Flag"/>
+  
+      <keyMapping columnObjectName="Aggregation_1" columnName="TechValid_Flag"/>
+  
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="225" y="112"/>
+    
+      <rectangleSize width="160"/>
+    </shape>
+    
+  
+    <shape expanded="true" modelObjectName="Reflex_Src" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="91" y="1106"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="LFB1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="301" y="981"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="SRC" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="91" y="991"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Join_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="216" y="821"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="SRC" modelObjectNameSpace="Join_1" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="20" y="30"/>
+      <rectangleSize width="220"/>
+    </shape>
+    <shape modelObjectName="LFB1" modelObjectNameSpace="Join_1" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="320" y="30"/>
+      <rectangleSize width="162"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="Projection_4" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="216" y="716"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Rank_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="223" y="571"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="223" y="466"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_2" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="11" y="397"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_3" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="572" y="461"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_5" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="388" y="308"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="Aggregation_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="348" y="201"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>
