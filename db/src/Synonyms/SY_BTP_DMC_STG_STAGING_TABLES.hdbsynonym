@@ -120,5 +120,35 @@
       "object": "/1LT/DSDS2003938",
       "schema": "DMC_STG"
     }
+  },
+ "EHUB.Synonyms::BATCH_BASIC_DATA": {
+    "target": {
+      "object": "/1LT/DSIS2000731",
+      "schema": "DMC_STG"
+    }
+  },
+  "EHUB.Synonyms::BATCH_CHAR_VALUES": {
+    "target": {
+      "object": "/1LT/DSIS2000732",
+      "schema": "DMC_STG"
+    }
+  },
+  "EHUB.Synonyms::BATCH_NUM_VALUES": {
+    "target": {
+      "object": "/1LT/DSIS2000733",
+      "schema": "DMC_STG"
+    }
+  },
+  "EHUB.Synonyms::BATCH_CURR_VALUES": {
+    "target": {
+      "object": "/1LT/DSIS2000734",
+      "schema": "DMC_STG"
+    }
+  },
+  "EHUB.Synonyms::BATCH_PLANT": {
+    "target": {
+      "object": "/1LT/DSIS2000735",
+      "schema": "DMC_STG"
+    }
   }
 }

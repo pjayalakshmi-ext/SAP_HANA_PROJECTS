@@ -253,5 +253,29 @@
       "object": "TA_SHE_GBATCH_ACCESS_MCHA_PST",
       "schema": "EHUB_PST"
     }
+  },
+   "EHUB.Synonyms::SY_TA_SHE_SUBCOBATCH_MCHA_PST": {
+    "target": {
+      "object": "TA_SHE_SUBCOBATCH_MCHA_PST",
+      "schema": "EHUB_PST"
+    }
+  },
+  "EHUB.Synonyms::SY_TA_SHE_SUBCOBATCH_AUSP_PST": {
+    "target": {
+      "object": "TA_SHE_SUBCOBATCH_AUSP_PST",
+      "schema": "EHUB_PST"
+    }
+  },
+   "EHUB.Synonyms::SY_TA_SHE_ExQC_BATCH_MCHA_PST": {
+    "target": {
+      "object": "TA_SHE_ExQC_BATCH_MCHA_PST",
+      "schema": "EHUB_PST"
+    }
+  },
+   "EHUB.Synonyms::SY_TA_SHE_ExQCBATCH_AUSP_PST": {
+    "target": {
+      "object": "TA_SHE_ExQCBATCH_AUSP_PST",
+      "schema": "EHUB_PST"
+    }
   }
 }
