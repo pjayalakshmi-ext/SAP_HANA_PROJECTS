@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="CV_SHE_PORD_MWOHED_M3MWOOPE_EXT01" applyPrivilegeType="NONE" dataCategory="DIMENSION" dimensionType="STANDARD" schemaVersion="3.0" hierarchyGeneration="SQL" outputViewType="Projection" application="BAS" cacheInvalidationPeriod="NONE" enforceSqlExecution="true">
+<descriptions defaultDescription="CV_SHE_PORD_MWOHED_M3MWOOPE_EXT01"/>
+<localVariables/>
+<variableMappings/>
+<dataSources>
+  <DataSource id="EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TMWOHED">
+    <resourceUri>EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TMWOHED</resourceUri>
+  </DataSource>
+  <DataSource id="EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TMWOOPE">
+    <resourceUri>EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TMWOOPE</resourceUri>
+  </DataSource>
+</dataSources>
+<snapshotProcedures/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:ProjectionView" id="P1_MWOHED" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="VHPROJ"/>
+      <viewAttribute id="VHWHLO"/>
+      <viewAttribute id="VHSCHN"/>
+      <viewAttribute id="VHSTDT"/>
+      <viewAttribute id="VHFIDT"/>
+      <viewAttribute id="VHREND"/>
+      <viewAttribute id="VHPRNO"/>
+      <viewAttribute id="VHAOID"/>
+      <viewAttribute id="VHCONO"/>
+      <viewAttribute id="VHMFNO"/>
+      <viewAttribute id="VHRGDT"/>
+      <viewAttribute id="VHORTY"/>
+      <viewAttribute id="VHFACI"/>
+      <viewAttribute id="VHITNO"/>
+      <viewAttribute id="VHVANO"/>
+      <viewAttribute id="VHDIVI"/>
+      <viewAttribute id="VHPRIO"/>
+      <viewAttribute id="VHGETP"/>
+      <viewAttribute id="VHWHST"/>
+      <viewAttribute id="VHSLDT"/>
+      <viewAttribute id="VHWHHS"/>
+      <viewAttribute id="VHHSDT"/>
+      <viewAttribute id="VHWMST"/>
+      <viewAttribute id="VHWHSL"/>
+      <viewAttribute id="VHBANO"/>
+      <viewAttribute id="VHWOSQ"/>
+      <viewAttribute id="VHDWNO"/>
+      <viewAttribute id="VHPLPR"/>
+      <viewAttribute id="VHRESP"/>
+      <viewAttribute id="VHTXT1"/>
+      <viewAttribute id="VHTXT2"/>
+      <viewAttribute id="VHFSTD"/>
+      <viewAttribute id="VHFFID"/>
+      <viewAttribute id="VHNURP"/>
+      <viewAttribute id="VHRSDT"/>
+      <viewAttribute id="VHREFD"/>
+      <viewAttribute id="VHRPDT"/>
+      <viewAttribute id="VHWODP"/>
+      <viewAttribute id="VHOROQ"/>
+      <viewAttribute id="VHOROA"/>
+      <viewAttribute id="VHORQT"/>
+      <viewAttribute id="VHORQA"/>
+      <viewAttribute id="VHNUBA"/>
+      <viewAttribute id="VHMAUN"/>
+      <viewAttribute id="VHRVQT"/>
+      <viewAttribute id="VHRVQA"/>
+      <viewAttribute id="VHCAQA"/>
+      <viewAttribute id="VHMAQT"/>
+      <viewAttribute id="VHMAQA"/>
+      <viewAttribute id="VHCOFA"/>
+      <viewAttribute id="VHDMCF"/>
+      <viewAttribute id="VHNUC1"/>
+      <viewAttribute id="VHNUC2"/>
+      <viewAttribute id="VHNUC3"/>
+      <viewAttribute id="VHNUC4"/>
+      <viewAttribute id="VHNUC5"/>
+      <viewAttribute id="VHNUC6"/>
+      <viewAttribute id="VHNUC7"/>
+      <viewAttribute id="VHBDCD"/>
+      <viewAttribute id="VHBAQT"/>
+      <viewAttribute id="VHLEAL"/>
+      <viewAttribute id="VHLTRE"/>
+      <viewAttribute id="VHWLDE"/>
+      <viewAttribute id="VHSDTB"/>
+      <viewAttribute id="VHSCEX"/>
+      <viewAttribute id="VHPLGR"/>
+      <viewAttribute id="VHPRDY"/>
+      <viewAttribute id="VHLEVL"/>
+      <viewAttribute id="VHPRHL"/>
+      <viewAttribute id="VHMFHL"/>
+      <viewAttribute id="VHPRLO"/>
+      <viewAttribute id="VHMFLO"/>
+      <viewAttribute id="VHMSLO"/>
+      <viewAttribute id="VHLVSQ"/>
+      <viewAttribute id="VHASPC"/>
+      <viewAttribute id="VHCOTD"/>
+      <viewAttribute id="VHRORN"/>
+      <viewAttribute id="VHRORL"/>
+      <viewAttribute id="VHRORC"/>
+      <viewAttribute id="VHTXID"/>
+      <viewAttribute id="VHECVE"/>
+      <viewAttribute id="VHPCDO"/>
+      <viewAttribute id="VHSTRT"/>
+      <viewAttribute id="VHCFIN"/>
+      <viewAttribute id="VHECVS"/>
+      <viewAttribute id="VHELNO"/>
+      <viewAttribute id="VHMSTI"/>
+      <viewAttribute id="VHMFTI"/>
+      <viewAttribute id="VHSCOM"/>
+      <viewAttribute id="VHWCLN"/>
+      <viewAttribute id="VHNUOP"/>
+      <viewAttribute id="VHNUFO"/>
+      <viewAttribute id="VHACTP"/>
+      <viewAttribute id="VHNNDT"/>
+      <viewAttribute id="VHHDPR"/>
+      <viewAttribute id="VHPCCO"/>
+      <viewAttribute id="VHCOSH"/>
+      <viewAttribute id="VHRIFD"/>
+      <viewAttribute id="VHROFD"/>
+      <viewAttribute id="VHTSDA"/>
+      <viewAttribute id="VHTSTE"/>
+      <viewAttribute id="VHPULD"/>
+      <viewAttribute id="VHPULN"/>
+      <viewAttribute id="VHSUBN"/>
+      <viewAttribute id="VHPRAP"/>
+      <viewAttribute id="VHVEOC"/>
+      <viewAttribute id="VHSUBD"/>
+      <viewAttribute id="VHCLGP"/>
+      <viewAttribute id="VHNTWP"/>
+      <viewAttribute id="VHACHD"/>
+      <viewAttribute id="VHACHT"/>
+      <viewAttribute id="VHMOHS"/>
+      <viewAttribute id="VHATNR"/>
+      <viewAttribute id="VHPPMG"/>
+      <viewAttribute id="VHNUC8"/>
+      <viewAttribute id="VHPGTP"/>
+      <viewAttribute id="VHALMA"/>
+      <viewAttribute id="VHRPCH"/>
+      <viewAttribute id="VHRGTM"/>
+      <viewAttribute id="VHLMDT"/>
+      <viewAttribute id="VHCHNO"/>
+      <viewAttribute id="VHCHID"/>
+      <viewAttribute id="VHRORX"/>
+      <viewAttribute id="VHLMTS"/>
+      <viewAttribute id="VHEXPI"/>
+      <viewAttribute id="VHMEXP"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TMWOHED"/>
+    <filter>&quot;VHRGDT&quot; &gt;= 20250101
+AND 
+&quot;VHREND&quot; = 0 AND 
+&quot;VHCONO&quot; = 111 AND
+&quot;VHWHLO&quot; IN ('200','201','202') and 
+SUBSTRING(&quot;VHORTY&quot;, 1, 2) &lt;&gt; 'MT' and 
+SUBSTRING(&quot;VHORTY&quot;, 2, 2) &lt;&gt; 'MT' 
+
+
+</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="P2_MWOOPE">
+    <viewAttributes>
+      <viewAttribute id="VOCONO"/>
+      <viewAttribute id="VOMFNO"/>
+      <viewAttribute id="VOPRNO"/>
+      <viewAttribute id="VOOPNO"/>
+    
+      <viewAttribute id="VOSUNO"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TMWOOPE"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="P1_P2" cardinality="CN_N" joinType="inner">
+    <viewAttributes>
+      <viewAttribute id="VOCONO"/>
+      <viewAttribute id="VOMFNO"/>
+      <viewAttribute id="VOPRNO"/>
+      <viewAttribute id="VOOPNO"/>
+      <viewAttribute id="VOSUNO"/>
+      <viewAttribute id="VHPROJ"/>
+      <viewAttribute id="VHWHLO"/>
+      <viewAttribute id="VHSCHN"/>
+      <viewAttribute id="VHORTY"/>
+      <viewAttribute id="VHMFNO"/>
+      <viewAttribute id="VHSTDT"/>
+      <viewAttribute id="VHFIDT"/>
+      <viewAttribute id="VHREND"/>
+      <viewAttribute id="VHPRNO"/>
+      <viewAttribute id="VHCONO"/>
+      <viewAttribute id="VHAOID"/>
+      <viewAttribute id="VHRGDT"/>
+      <viewAttribute hidden="true" id="JOIN$VHCONO$VOCONO"/>
+      <viewAttribute hidden="true" id="JOIN$VHMFNO$VOMFNO"/>
+      <viewAttribute hidden="true" id="JOIN$VHPRNO$VOPRNO"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="P1_MWOHED">
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHPROJ" source="VHPROJ"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHWHLO" source="VHWHLO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHSCHN" source="VHSCHN"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHORTY" source="VHORTY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHMFNO" source="VHMFNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHSTDT" source="VHSTDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHFIDT" source="VHFIDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHREND" source="VHREND"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHPRNO" source="VHPRNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHCONO" source="VHCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHAOID" source="VHAOID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHRGDT" source="VHRGDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VHCONO$VOCONO" source="VHCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VHMFNO$VOMFNO" source="VHMFNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VHPRNO$VOPRNO" source="VHPRNO"/>
+    </input>
+    <input node="P2_MWOOPE">
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOCONO" source="VOCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOMFNO" source="VOMFNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOPRNO" source="VOPRNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOOPNO" source="VOOPNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOSUNO" source="VOSUNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VHCONO$VOCONO" source="VOCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VHMFNO$VOMFNO" source="VOMFNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VHPRNO$VOPRNO" source="VOPRNO"/>
+    </input>
+    <joinAttribute name="JOIN$VHCONO$VOCONO"/>
+    <joinAttribute name="JOIN$VHMFNO$VOMFNO"/>
+    <joinAttribute name="JOIN$VHPRNO$VOPRNO"/>
+  </calculationView>
+</calculationViews>
+<logicalModel id="P1_P2">
+  <attributes>
+    <attribute id="VOCONO" order="1" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VOCONO"/>
+      <keyMapping columnObjectName="P1_P2" columnName="VOCONO"/>
+    </attribute>
+    <attribute id="VOMFNO" order="2" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VOMFNO"/>
+      <keyMapping columnObjectName="P1_P2" columnName="VOMFNO"/>
+    </attribute>
+    <attribute id="VOPRNO" order="3" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VOPRNO"/>
+      <keyMapping columnObjectName="P1_P2" columnName="VOPRNO"/>
+    </attribute>
+    <attribute id="VOOPNO" order="4" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VOOPNO"/>
+      <keyMapping columnObjectName="P1_P2" columnName="VOOPNO"/>
+    </attribute>
+  
+    <attribute id="VOSUNO" order="5" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VOSUNO"/>
+  
+      <keyMapping columnObjectName="P1_P2" columnName="VOSUNO"/>
+  
+    </attribute>
+    <attribute id="VHPROJ" order="6" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHPROJ"/>
+      <keyMapping columnObjectName="P1_P2" columnName="VHPROJ"/>
+    </attribute>
+    <attribute id="VHWHLO" order="7" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHWHLO"/>
+      <keyMapping columnObjectName="P1_P2" columnName="VHWHLO"/>
+    </attribute>
+    <attribute id="VHSCHN" order="8" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHSCHN"/>
+      <keyMapping columnObjectName="P1_P2" columnName="VHSCHN"/>
+    </attribute>
+    <attribute id="VHORTY" order="9" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHORTY"/>
+      <keyMapping columnObjectName="P1_P2" columnName="VHORTY"/>
+    </attribute>
+    <attribute id="VHMFNO" order="10" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHMFNO"/>
+      <keyMapping columnObjectName="P1_P2" columnName="VHMFNO"/>
+    </attribute>
+    <attribute id="VHSTDT" order="11" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHSTDT"/>
+      <keyMapping columnObjectName="P1_P2" columnName="VHSTDT"/>
+    </attribute>
+    <attribute id="VHFIDT" order="12" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHFIDT"/>
+      <keyMapping columnObjectName="P1_P2" columnName="VHFIDT"/>
+    </attribute>
+    <attribute id="VHREND" order="13" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHREND"/>
+      <keyMapping columnObjectName="P1_P2" columnName="VHREND"/>
+    </attribute>
+    <attribute id="VHPRNO" order="14" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHPRNO"/>
+      <keyMapping columnObjectName="P1_P2" columnName="VHPRNO"/>
+    </attribute>
+    <attribute id="VHCONO" order="15" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHCONO"/>
+      <keyMapping columnObjectName="P1_P2" columnName="VHCONO"/>
+    </attribute>
+    <attribute id="VHAOID" order="16" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHAOID"/>
+      <keyMapping columnObjectName="P1_P2" columnName="VHAOID"/>
+    </attribute>
+    <attribute id="VHRGDT" order="17" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHRGDT"/>
+      <keyMapping columnObjectName="P1_P2" columnName="VHRGDT"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="221" y="112"/>
+    
+      <rectangleSize width="160"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="P1_MWOHED" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="92" y="376"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="P2_MWOOPE" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="302" y="376"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="P1_P2" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="221" y="217"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="P1_MWOHED" modelObjectNameSpace="P1_P2" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="20" y="30"/>
+      <rectangleSize width="100"/>
+    </shape>
+    <shape modelObjectName="P2_MWOOPE" modelObjectNameSpace="P1_P2" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="320" y="30"/>
+      <rectangleSize width="154"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

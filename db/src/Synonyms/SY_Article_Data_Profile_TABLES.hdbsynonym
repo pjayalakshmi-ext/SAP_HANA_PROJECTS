@@ -1,0 +1,96 @@
+/* Article Data Profile*/
+
+ {
+  "EHUB.Synonyms::SY_ZSLT_SHE_AD_STG_IS2_MARA": {
+    "target": {
+      "object": "STG_IS2_MARA",
+      "schema": "ZSLT_SHE"
+    }
+  },
+   "EHUB.Synonyms::SY_ZSLT_SHE_AD_STG_IS2_MAKT": {
+    "target": {
+      "object": "STG_IS2_MAKT",
+      "schema": "ZSLT_SHE"
+    }
+  },
+  "EHUB.Synonyms::SY_ZSLT_SHE_AD_STG_IS2_MARC": {
+    "target": {
+      "object": "STG_IS2_MARC",
+      "schema": "ZSLT_SHE"
+    }
+  },
+    "EHUB.Synonyms::SY_ZSLT_SHE_AD_STG_IS2_MARD": {
+    "target": {
+      "object": "STG_IS2_MARD",
+      "schema": "ZSLT_SHE"
+    }
+  },
+    "EHUB.Synonyms::SY_ZSLT_SHE_AD_STG_IS2_MBEW": {
+    "target": {
+      "object": "STG_IS2_MBEW",
+      "schema": "ZSLT_SHE"
+    }
+  },
+    "EHUB.Synonyms::SY_ZSLT_SHE_AD_STG_IS2_WRF_TEXTILE_COMP": {
+    "target": {
+      "object": "STG_IS2_WRF_TEXTILE_COMP",
+      "schema": "ZSLT_SHE"
+    }
+  },
+   "EHUB.Synonyms::SY_ZSLT_SHE_AD_STG_IS2_WRF_TEXTILE_FIBR": {
+    "target": {
+      "object": "STG_IS2_WRF_TEXTILE_FIBR",
+      "schema": "ZSLT_SHE"
+    }
+  },
+   "EHUB.Synonyms::SY_ZSLT_SHE_AD_STG_IS2_WRF_FIBER_CODEST": {
+    "target": {
+      "object": "STG_IS2_WRF_FIBER_CODEST",
+      "schema": "ZSLT_SHE"
+    }
+  },
+    "EHUB.Synonyms::SY_ZSLT_SHE_AD_STG_IS2_T001": {
+    "target": {
+      "object": "STG_IS2_T001",
+      "schema": "ZSLT_SHE"
+    }
+  },
+   "EHUB.Synonyms::SY_ZSLT_SHE_AD_STG_IS2_QMAT": {
+    "target": {
+      "object": "STG_IS2_QMAT",
+      "schema": "ZSLT_SHE"
+    }
+  },
+   "EHUB.Synonyms::SY_ZSLT_SHE_AD_STG_IS2_STXL": {
+    "target": {
+      "object": "STG_IS2_STXL",
+      "schema": "ZSLT_SHE"
+    }
+  },
+    "EHUB.Synonyms::SY_ZSLT_SHE_AD_STG_IS2_SWOR": {
+    "target": {
+      "object": "STG_IS2_SWOR",
+      "schema": "ZSLT_SHE"
+    }
+  },
+     "EHUB.Synonyms::SY_ZSLT_SHE_AD_STG_IS2_MAW1": {
+    "target": {
+      "object": "STG_IS2_MAW1",
+      "schema": "ZSLT_SHE"
+    }
+  },
+     "EHUB.Synonyms::SY_ZSLT_SHE_AD_STG_IS2_MAPR": {
+    "target": {
+      "object": "STG_IS2_MAPR",
+      "schema": "ZSLT_SHE"
+    }
+  },
+     "EHUB.Synonyms::SY_ZSLT_SHE_AD_STG_WRF_MATGRP_HIERT": {
+    "target": {
+      "object": "STG_WRF_MATGRP_HIERT",
+      "schema": "ZSLT_SHE"
+    }
+  }
+  
+}
+/*************************/

@@ -121,6 +121,7 @@
       "schema": "DMC_STG"
     }
   },
+/***** HEAD
  "EHUB.Synonyms::BATCH_BASIC_DATA": {
     "target": {
       "object": "/1LT/DSIS2000731",
@@ -150,5 +151,71 @@
       "object": "/1LT/DSIS2000735",
       "schema": "DMC_STG"
     }
+  /*Production order Header-PRODUCTION ORDER CREAT1*/
+  "EHUB.Synonyms::SY_S_ORDERDATA": {
+    "target": {
+      "object": "/1LT/DSIS2001061",
+      "schema": "DMC_STG"
+    }
+  },
+   "EHUB.Synonyms::SY_S_D_ORDERDATA": {
+    "target": {
+      "object": "/1LT/DSDS2004011",
+      "schema": "DMC_STG"
+    }
+   },
+  /*Prod orders Items FSH fields-PRODUCTION ORDER CREAT2*/
+   "EHUB.Synonyms::SY_S_FSH_PRODORD_SEASON": {
+    "target": {
+      "object": "/1LT/DSIS2001062",
+      "schema": "DMC_STG"
+    }
+  },
+    "EHUB.Synonyms::SY_S_D_FSH_PRODORD_SEASON": {
+    "target": {
+      "object": "/1LT/DSDS2004012",
+      "schema": "DMC_STG"
+    }
+  },
+  /*Order number and Master-MASTER ORDER CREATION*/
+   "EHUB.Synonyms::SY_S_ORDER_NUMBER": {
+    "target": {
+      "object": "/1LT/DSIS2001058",
+      "schema": "DMC_STG"
+    }
+  },
+   "EHUB.Synonyms::SY_S_D_ORDER_NUMBER": {
+    "target": {
+      "object": "/1LT/DSDS2004018",
+      "schema": "DMC_STG"
+    }
+  },
+  /*Header Production Order Change-Change Production orde*/
+   "EHUB.Synonyms::SY_S_IS_HEADER": {
+    "target": {
+      "object": "/1LT/DSIS2001059",
+      "schema": "DMC_STG"
+    }
+  },
+    "EHUB.Synonyms::SY_S_D_IS_HEADER": {
+    "target": {
+      "object": "/1LT/DSDS2004015",
+      "schema": "DMC_STG"
+    }
+  },
+  /*Header PO Operations-Change Production orde*/
+   "EHUB.Synonyms::SY_S_IT_OPERATION": {
+    "target": {
+      "object": "/1LT/DSIS2001060",
+      "schema": "DMC_STG"
+    }
+  },
+  "EHUB.Synonyms::SY_S_D_IT_OPERATION": {
+    "target": {
+      "object": "/1LT/DSDS2004016",
+      "schema": "DMC_STG"
+
+    }
+
   }
 }

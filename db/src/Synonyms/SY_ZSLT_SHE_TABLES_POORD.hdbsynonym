@@ -1,0 +1,187 @@
+/*ALL TABLE STARTS WITH M3T FROM TST environment*/
+
+{
+   "EHUB.Synonyms::SY_ZSLT_SHE_PO_M3MITMAS": {
+    "target": {
+      "object": "STG_M3MITMAS",
+      "schema": "ZSLT_SHE"
+ 
+    }
+ },
+    "EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TMITMAS": {
+    "target": {
+      "object": "STG_M3TMITMAS",
+      "schema": "ZSLT_SHE"
+ 
+    }
+ },
+ /**********DS2*********/
+    "EHUB.Synonyms::SY_ZSLT_SHE_PO_MARA_PRDORD": {
+    "target": {
+      "object": "PRODORD_DS2_MARA",
+      "schema": "ZSLT_SHE"
+ 
+    }
+ },
+ /*******IS2*******/
+     "EHUB.Synonyms::SY_ZSLT_SHE_PO_MARA_TST_PRDORD": {
+    "target": {
+      "object": "STG_PRODORD_TST_MARA",
+      "schema": "ZSLT_SHE"
+ 
+    }
+ },
+        "EHUB.Synonyms::SY_ZSLT_SHE_PO_PRODORD_DS2_MAPL": {
+    "target": {
+      "object": "PRODORD_DS2_MAPL",
+      "schema": "ZSLT_SHE"
+ 
+    }
+ },
+       "EHUB.Synonyms::SY_ZSLT_SHE_PO_PRODORD_TST_MAPL": {
+    "target": {
+      "object": "STG_PRODORD_TST_MAPL",
+      "schema": "ZSLT_SHE"
+ 
+    }
+ },
+       "EHUB.Synonyms::SY_ZSLT_SHE_PO_PRODORD_DS2_MAST": {
+    "target": {
+      "object": "PRODORD_DS2_MAST",
+      "schema": "ZSLT_SHE"
+ 
+    }
+ },
+        "EHUB.Synonyms::SY_ZSLT_SHE_PO_PRODORD_TST_MAST": {
+    "target": {
+      "object": "STG_PRODORD_TST_MAST",
+      "schema": "ZSLT_SHE"
+ 
+    }
+ },
+    "EHUB.Synonyms::SY_ZSLT_SHE_PO_M3MITBAL": {
+    "target": {
+      "object": "MITBAL",
+      "schema": "ZSLT_SHE"
+    }
+  },
+     "EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TMITBAL": {
+    "target": {
+      "object": "STG_M3TMITBAL",
+      "schema": "ZSLT_SHE"
+    }
+  },
+    "EHUB.Synonyms::SY_ZSLT_SHE_PO_M3ZITMAS": {
+    "target": {
+      "object": "M3ZITMAS",
+      "schema": "ZSLT_SHE"
+    }
+  },
+      "EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TZITMAS": {
+    "target": {
+      "object": "STG_M3TZITMAS",
+      "schema": "ZSLT_SHE"
+    }
+  },
+     "EHUB.Synonyms::SY_ZSLT_SHE_PO_M3CIDMAS": {
+    "target": {
+      "object": "CIDMAS",
+      "schema": "ZSLT_SHE"
+    }
+},
+        "EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TCIDMAS": {
+    "target": {
+      "object": "STG_M3TCIDMAS",
+      "schema": "ZSLT_SHE"
+    }
+},
+    "EHUB.Synonyms::SY_ZSLT_SHE_PO_M3MWOOPE": {
+    "target": {
+      "object": "MWOOPE",
+      "schema": "ZSLT_SHE"
+
+    }
+  },
+    "EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TMWOOPE": {
+    "target": {
+      "object": "STG_M3TMWOOPE",
+      "schema": "ZSLT_SHE"
+
+    }
+  },
+     "EHUB.Synonyms::SY_ZSLT_SHE_PO_M3MWOHED": {
+    "target": {
+      "object": "MWOHED",
+      "schema": "ZSLT_SHE"
+    }
+  },
+      "EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TMWOHED": {
+    "target": {
+      "object": "STG_M3TMWOHED",
+      "schema": "ZSLT_SHE"
+    }
+  },
+     "EHUB.Synonyms::SY_ZSLT_SHE_PO_M3MSCHMA": {
+    "target": {
+      "object": "MSCHMA",
+      "schema": "ZSLT_SHE"
+    }
+  },
+     "EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TMSCHMA": {
+    "target": {
+      "object": "STG_M3TMSCHMA",
+      "schema": "ZSLT_SHE"
+    }
+  },
+    "EHUB.Synonyms::SY_ZSLT_SHE_PO_M3MPLINE1": {
+    "target": {
+      "object": "M3MPLINE",
+      "schema": "ZSLT_SHE"
+    }
+  },
+        "EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TMPLINE": {
+    "target": {
+      "object": "STG_M3TMPLINE",
+      "schema": "ZSLT_SHE"
+    }
+  },
+    "EHUB.Synonyms::SY_STG_IS2_MKAL": {
+    "target": {
+      "object": "STG_IS2_MKAL",
+      "schema": "ZSLT_SHE"
+    }
+  },
+   "EHUB.Synonyms::SY_STG_IS2_KLAH": {
+    "target": {
+      "object": "STG_IS2_KLAH",
+      "schema": "ZSLT_SHE"
+    }
+  },
+   "EHUB.Synonyms::SY_STG_IS2_KSML": {
+    "target": {
+      "object": "STG_IS2_KSML",
+      "schema": "ZSLT_SHE"
+    }
+  },
+
+ /***IS2 PRODUCTION ORDER POST LOAD REPORT********/
+  "EHUB.Synonyms::SY_STG_IS2_PRODORD_TST_AFKO": {
+    "target": {
+      "object": "PRODORD_TST_AFKO",
+      "schema": "ZSLT_SHE"
+    }
+  },
+  "EHUB.Synonyms::SY_STG_IS2_PRODORD_TST_AFPO": {
+    "target": {
+      "object": "PRODORD_TST_AFPO",
+      "schema": "ZSLT_SHE"
+    }
+  },
+  "EHUB.Synonyms::SY_STG_IS2_PRODORD_TST_AUFK": {
+    "target": {
+      "object": "PRODORD_TST_AUFK",
+      "schema": "ZSLT_SHE"
+    }
+  }
+
+}

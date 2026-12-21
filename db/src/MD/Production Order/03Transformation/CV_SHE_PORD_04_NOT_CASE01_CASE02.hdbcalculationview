@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="CV_SHE_PORD_04_NOT_CASE01_CASE02" applyPrivilegeType="NONE" dataCategory="DIMENSION" dimensionType="STANDARD" schemaVersion="3.0" hierarchyGeneration="SQL" outputViewType="Projection" application="BAS" cacheInvalidationPeriod="NONE" enforceSqlExecution="true">
+<descriptions defaultDescription="CV_SHE_PORD_04_NOT_CASE01_CASE02"/>
+<localVariables/>
+<variableMappings/>
+<dataSources>
+  <DataSource id="CV_SHE_PORD_01_CREATE_CASE01">
+    <resourceUri>CV_SHE_PORD_01_CREATE_CASE01</resourceUri>
+  </DataSource>
+  <DataSource id="CV_SHE_PORD_02_CREATE_CASE02">
+    <resourceUri>CV_SHE_PORD_02_CREATE_CASE02</resourceUri>
+  </DataSource>
+</dataSources>
+<snapshotProcedures/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_NC1">
+    <viewAttributes>
+      <viewAttribute id="FIRST_OP_IBRVQA"/>
+      <viewAttribute id="ORDER_NUMBER"/>
+      <viewAttribute id="MIN_IBRVQA"/>
+      <viewAttribute id="CASE1_STATUS"/>
+      <viewAttribute id="MAX_IBRVQA"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="CV_SHE_PORD_01_CREATE_CASE01"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_NC2">
+    <viewAttributes>
+      <viewAttribute id="CASE2_STATUS"/>
+      <viewAttribute id="ORDER_NUMBER"/>
+      <viewAttribute id="COMPLETED_FLAG"/>
+      <viewAttribute id="PENDING_FLAG"/>
+      <viewAttribute id="PENDING_QTY_MIN"/>
+      <viewAttribute id="PENDING_QTY_MAX"/>
+      <viewAttribute id="COMPLETED_OP_NO"/>
+      <viewAttribute id="PENDING_OP_NO"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="CV_SHE_PORD_02_CREATE_CASE02"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_NC1_NC2" cardinality="CN_N" joinType="inner" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="ORDER_NUMBER_C1"/>
+      <viewAttribute id="FIRST_OP_IBRVQA"/>
+      <viewAttribute id="MIN_IBRVQA"/>
+      <viewAttribute id="MAX_IBRVQA"/>
+      <viewAttribute id="CASE1_STATUS"/>
+      <viewAttribute id="ORDER_NUMBER_C2"/>
+      <viewAttribute id="COMPLETED_FLAG"/>
+      <viewAttribute id="PENDING_FLAG"/>
+      <viewAttribute id="PENDING_QTY_MIN"/>
+      <viewAttribute id="PENDING_QTY_MAX"/>
+      <viewAttribute id="COMPLETED_OP_NO"/>
+      <viewAttribute id="PENDING_OP_NO"/>
+      <viewAttribute id="CASE2_STATUS"/>
+      <viewAttribute hidden="true" id="JOIN$ORDER_NUMBER$ORDER_NUMBER"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_NC1">
+      <mapping xsi:type="Calculation:AttributeMapping" target="FIRST_OP_IBRVQA" source="FIRST_OP_IBRVQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ORDER_NUMBER_C1" source="ORDER_NUMBER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MIN_IBRVQA" source="MIN_IBRVQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="CASE1_STATUS" source="CASE1_STATUS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MAX_IBRVQA" source="MAX_IBRVQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$ORDER_NUMBER$ORDER_NUMBER" source="ORDER_NUMBER"/>
+    </input>
+    <input node="Projection_NC2">
+      <mapping xsi:type="Calculation:AttributeMapping" target="CASE2_STATUS" source="CASE2_STATUS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ORDER_NUMBER_C2" source="ORDER_NUMBER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="COMPLETED_FLAG" source="COMPLETED_FLAG"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="PENDING_FLAG" source="PENDING_FLAG"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="PENDING_QTY_MIN" source="PENDING_QTY_MIN"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="PENDING_QTY_MAX" source="PENDING_QTY_MAX"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="COMPLETED_OP_NO" source="COMPLETED_OP_NO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="PENDING_OP_NO" source="PENDING_OP_NO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$ORDER_NUMBER$ORDER_NUMBER" source="ORDER_NUMBER"/>
+    </input>
+    <filter>&quot;CASE1_STATUS&quot; &lt;&gt; 'CASE 1' 
+ AND &quot;CASE2_STATUS&quot; &lt;&gt; 'CASE 2'</filter>
+    <joinAttribute name="JOIN$ORDER_NUMBER$ORDER_NUMBER"/>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Join_NC1_NC2">
+  <attributes>
+    <attribute id="ORDER_NUMBER_C1" order="1" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="ORDER_NUMBER"/>
+      <keyMapping columnObjectName="Join_NC1_NC2" columnName="ORDER_NUMBER_C1"/>
+    </attribute>
+    <attribute id="FIRST_OP_IBRVQA" order="2" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBRVQA"/>
+      <keyMapping columnObjectName="Join_NC1_NC2" columnName="FIRST_OP_IBRVQA"/>
+    </attribute>
+    <attribute id="MIN_IBRVQA" order="3" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBRVQA"/>
+      <keyMapping columnObjectName="Join_NC1_NC2" columnName="MIN_IBRVQA"/>
+    </attribute>
+    <attribute id="MAX_IBRVQA" order="4" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBRVQA"/>
+      <keyMapping columnObjectName="Join_NC1_NC2" columnName="MAX_IBRVQA"/>
+    </attribute>
+    <attribute id="CASE1_STATUS" order="5" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="CASE1_STATUS"/>
+      <keyMapping columnObjectName="Join_NC1_NC2" columnName="CASE1_STATUS"/>
+    </attribute>
+    <attribute id="ORDER_NUMBER_C2" order="6" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="ORDER_NUMBER"/>
+      <keyMapping columnObjectName="Join_NC1_NC2" columnName="ORDER_NUMBER_C2"/>
+    </attribute>
+    <attribute id="COMPLETED_FLAG" order="7" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="COMPLETED_FLAG"/>
+      <keyMapping columnObjectName="Join_NC1_NC2" columnName="COMPLETED_FLAG"/>
+    </attribute>
+    <attribute id="PENDING_FLAG" order="8" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="PENDING_FLAG"/>
+      <keyMapping columnObjectName="Join_NC1_NC2" columnName="PENDING_FLAG"/>
+    </attribute>
+    <attribute id="PENDING_QTY_MIN" order="9" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="PENDING_QTY"/>
+      <keyMapping columnObjectName="Join_NC1_NC2" columnName="PENDING_QTY_MIN"/>
+    </attribute>
+    <attribute id="PENDING_QTY_MAX" order="10" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="PENDING_QTY_1"/>
+      <keyMapping columnObjectName="Join_NC1_NC2" columnName="PENDING_QTY_MAX"/>
+    </attribute>
+    <attribute id="COMPLETED_OP_NO" order="11" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="COMPLETED_OP_NO"/>
+      <keyMapping columnObjectName="Join_NC1_NC2" columnName="COMPLETED_OP_NO"/>
+    </attribute>
+    <attribute id="PENDING_OP_NO" order="12" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="PENDING_OP_NO"/>
+      <keyMapping columnObjectName="Join_NC1_NC2" columnName="PENDING_OP_NO"/>
+    </attribute>
+    <attribute id="CASE2_STATUS" order="13" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="CASE2_STATUS"/>
+      <keyMapping columnObjectName="Join_NC1_NC2" columnName="CASE2_STATUS"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="221" y="112"/>
+    
+      <rectangleSize width="160"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="Projection_NC1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="92" y="376"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_NC2" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="302" y="376"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Join_NC1_NC2" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="221" y="217"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="Projection_NC1" modelObjectNameSpace="Join_NC1_NC2" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="20" y="30"/>
+      <rectangleSize width="207"/>
+    </shape>
+    <shape modelObjectName="Projection_NC2" modelObjectNameSpace="Join_NC1_NC2" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="320" y="30"/>
+      <rectangleSize width="219"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

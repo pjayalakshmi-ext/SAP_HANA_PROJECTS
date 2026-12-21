@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="CV_SHE_PORD_03_CASE01_JOIN_CASE2" applyPrivilegeType="NONE" dataCategory="DIMENSION" dimensionType="STANDARD" schemaVersion="3.0" hierarchyGeneration="SQL" outputViewType="Projection" application="BAS" cacheInvalidationPeriod="NONE" enforceSqlExecution="true">
+<descriptions defaultDescription="CV_SHE_PORD_03_CASE01_JOIN_CASE2"/>
+<localVariables/>
+<variableMappings/>
+<dataSources>
+  <DataSource id="CV_SHE_PORD_01_CREATE_CASE01">
+    <resourceUri>CV_SHE_PORD_01_CREATE_CASE01</resourceUri>
+  </DataSource>
+  <DataSource id="CV_SHE_PORD_02_CREATE_CASE02">
+    <resourceUri>CV_SHE_PORD_02_CREATE_CASE02</resourceUri>
+  </DataSource>
+</dataSources>
+<snapshotProcedures/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_C01">
+    <viewAttributes>
+      <viewAttribute id="FIRST_OP_IBRVQA"/>
+      <viewAttribute id="ORDER_NUMBER"/>
+      <viewAttribute id="MIN_IBRVQA"/>
+      <viewAttribute id="CASE1_STATUS"/>
+      <viewAttribute id="MAX_IBRVQA"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="CV_SHE_PORD_01_CREATE_CASE01"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_C02">
+    <viewAttributes>
+      <viewAttribute id="CASE2_STATUS"/>
+      <viewAttribute id="ORDER_NUMBER"/>
+      <viewAttribute id="COMPLETED_FLAG"/>
+      <viewAttribute id="PENDING_FLAG"/>
+      <viewAttribute id="PENDING_QTY_MIN"/>
+      <viewAttribute id="PENDING_QTY_MAX"/>
+      <viewAttribute id="COMPLETED_OP_NO"/>
+      <viewAttribute id="PENDING_OP_NO"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="CV_SHE_PORD_02_CREATE_CASE02"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_C01_C02" cardinality="CN_N" joinType="fullOuter" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="ORDER_NUMBER_C1"/>
+      <viewAttribute id="ORDER_NUMBER_C2"/>
+      <viewAttribute id="CASE1_STATUS"/>
+      <viewAttribute id="CASE2_STATUS"/>
+      <viewAttribute hidden="true" id="JOIN$ORDER_NUMBER$ORDER_NUMBER"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_C01">
+      <mapping xsi:type="Calculation:AttributeMapping" target="ORDER_NUMBER_C1" source="ORDER_NUMBER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="CASE1_STATUS" source="CASE1_STATUS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$ORDER_NUMBER$ORDER_NUMBER" source="ORDER_NUMBER"/>
+    </input>
+    <input node="Projection_C02">
+      <mapping xsi:type="Calculation:AttributeMapping" target="ORDER_NUMBER_C2" source="ORDER_NUMBER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="CASE2_STATUS" source="CASE2_STATUS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$ORDER_NUMBER$ORDER_NUMBER" source="ORDER_NUMBER"/>
+    </input>
+    <filter>&quot;CASE1_STATUS&quot; = 'CASE 1' 
+ or  &quot;CASE2_STATUS&quot; = 'CASE 2'</filter>
+    <joinAttribute name="JOIN$ORDER_NUMBER$ORDER_NUMBER"/>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Join_C01_C02">
+  <attributes>
+    <attribute id="ORDER_NUMBER_C1" order="1" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="ORDER_NUMBER"/>
+      <keyMapping columnObjectName="Join_C01_C02" columnName="ORDER_NUMBER_C1"/>
+    </attribute>
+    <attribute id="ORDER_NUMBER_C2" order="2" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="ORDER_NUMBER"/>
+      <keyMapping columnObjectName="Join_C01_C02" columnName="ORDER_NUMBER_C2"/>
+    </attribute>
+    <attribute id="CASE1_STATUS" order="3" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="CASE1_STATUS"/>
+      <keyMapping columnObjectName="Join_C01_C02" columnName="CASE1_STATUS"/>
+    </attribute>
+    <attribute id="CASE2_STATUS" order="4" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="CASE2_STATUS"/>
+      <keyMapping columnObjectName="Join_C01_C02" columnName="CASE2_STATUS"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="221.11302679000914" y="112"/>
+    
+      <rectangleSize width="160"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="Projection_C01" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="92.00000000000001" y="376.9999988079071"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_C02" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="302.00000000000006" y="376.9999988079071"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Join_C01_C02" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="221.11302679000914" y="217"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="Projection_C01" modelObjectNameSpace="Join_C01_C02" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="20" y="30"/>
+      <rectangleSize width="151.36328125"/>
+    </shape>
+    <shape modelObjectName="Projection_C02" modelObjectNameSpace="Join_C01_C02" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="320" y="30"/>
+      <rectangleSize width="151.36328125"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

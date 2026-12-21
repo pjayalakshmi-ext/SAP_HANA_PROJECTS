@@ -1,0 +1,613 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="CV_SHE_PORD_01_RULE_CHECK" applyPrivilegeType="NONE" dataCategory="DIMENSION" dimensionType="STANDARD" schemaVersion="3.0" hierarchyGeneration="SQL" outputViewType="Projection" application="BAS" cacheInvalidationPeriod="NONE" enforceSqlExecution="true">
+<descriptions defaultDescription="CV_SHE_PORD_01_RULE_CHECK"/>
+<localVariables/>
+<variableMappings/>
+<dataSources>
+  <DataSource id="CV_SHE_PORD_MITMAS_EXT05">
+    <resourceUri>CV_SHE_PORD_MITMAS_EXT05</resourceUri>
+  </DataSource>
+  <DataSource id="EHUB.Synonyms::SY_ZSLT_SHE_PO_MARA_TST_PRDORD">
+    <resourceUri>EHUB.Synonyms::SY_ZSLT_SHE_PO_MARA_TST_PRDORD</resourceUri>
+  </DataSource>
+  <DataSource id="EHUB.Synonyms::SY_ZSLT_SHE_PO_PRODORD_TST_MAST">
+    <resourceUri>EHUB.Synonyms::SY_ZSLT_SHE_PO_PRODORD_TST_MAST</resourceUri>
+  </DataSource>
+  <DataSource id="EHUB.Synonyms::SY_ZSLT_SHE_PO_PRODORD_TST_MAPL">
+    <resourceUri>EHUB.Synonyms::SY_ZSLT_SHE_PO_PRODORD_TST_MAPL</resourceUri>
+  </DataSource>
+</dataSources>
+<snapshotProcedures/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_SRC">
+    <viewAttributes>
+      <viewAttribute id="VHPROJ"/>
+      <viewAttribute id="VHWHLO"/>
+      <viewAttribute id="VHSCHN"/>
+      <viewAttribute id="VHSTDT"/>
+      <viewAttribute id="VHFIDT"/>
+      <viewAttribute id="VHREND"/>
+      <viewAttribute id="VHPRNO"/>
+      <viewAttribute id="VHAOID"/>
+      <viewAttribute id="VHCONO"/>
+      <viewAttribute id="VHMFNO"/>
+      <viewAttribute id="VHRGDT"/>
+      <viewAttribute id="VOMFNO"/>
+      <viewAttribute id="VOPRNO"/>
+      <viewAttribute id="VOOPNO"/>
+      <viewAttribute id="IBRORL"/>
+      <viewAttribute id="IBCONO"/>
+      <viewAttribute id="IBITNO"/>
+      <viewAttribute id="VOSUNO"/>
+      <viewAttribute id="ZZZSAP"/>
+      <viewAttribute id="MBPLCD"/>
+      <viewAttribute id="IBPUNO"/>
+      <viewAttribute id="IBORQA"/>
+      <viewAttribute id="IBCFQA"/>
+      <viewAttribute id="IBRVQA"/>
+      <viewAttribute id="MMBUAR"/>
+      <viewAttribute id="MMACRF"/>
+      <viewAttribute id="IBCPPR"/>
+      <viewAttribute id="VHORTY"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="CC_ZZZSAP" datatype="NVARCHAR" length="25" expressionLanguage="SQL">
+        <formula>TRIM(&quot;ZZZSAP&quot;)</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="CV_SHE_PORD_MITMAS_EXT05"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_MARA">
+    <viewAttributes>
+      <viewAttribute id="MATNR"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="CC_MATNR" datatype="NVARCHAR" length="13" expressionLanguage="SQL">
+        <formula>LTRIM(&quot;MATNR&quot;,0)</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="EHUB.Synonyms::SY_ZSLT_SHE_PO_MARA_TST_PRDORD"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_MAST">
+    <viewAttributes>
+      <viewAttribute id="MAST_MATNR"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="CC_MATNR_MAST" datatype="NVARCHAR" length="40" expressionLanguage="SQL">
+        <formula>LTRIM(&quot;MAST_MATNR&quot;,0)</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="EHUB.Synonyms::SY_ZSLT_SHE_PO_PRODORD_TST_MAST">
+      <mapping xsi:type="Calculation:AttributeMapping" target="MAST_MATNR" source="MATNR"/>
+    </input>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_MAPL">
+    <viewAttributes>
+      <viewAttribute id="MAPL_MATNR"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="CC_MATNR_MAPL" datatype="NVARCHAR" length="40" expressionLanguage="SQL">
+        <formula>LTRIM(&quot;MAPL_MATNR&quot;,0)</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="EHUB.Synonyms::SY_ZSLT_SHE_PO_PRODORD_TST_MAPL">
+      <mapping xsi:type="Calculation:AttributeMapping" target="MAPL_MATNR" source="MATNR"/>
+    </input>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_ZITMAS_MARA" cardinality="CN_N" joinType="leftOuter">
+    <viewAttributes>
+      <viewAttribute id="MATNR"/>
+      <viewAttribute id="VHPROJ"/>
+      <viewAttribute id="VHWHLO"/>
+      <viewAttribute id="VHSCHN"/>
+      <viewAttribute id="VHSTDT"/>
+      <viewAttribute id="VHFIDT"/>
+      <viewAttribute id="VHREND"/>
+      <viewAttribute id="VHPRNO"/>
+      <viewAttribute id="VHAOID"/>
+      <viewAttribute id="VHCONO"/>
+      <viewAttribute id="VHMFNO"/>
+      <viewAttribute id="VHRGDT"/>
+      <viewAttribute id="VOMFNO"/>
+      <viewAttribute id="VOPRNO"/>
+      <viewAttribute id="VOOPNO"/>
+      <viewAttribute id="IBRORL"/>
+      <viewAttribute id="IBCONO"/>
+      <viewAttribute id="IBITNO"/>
+      <viewAttribute id="VOSUNO"/>
+      <viewAttribute id="ZZZSAP"/>
+      <viewAttribute id="MBPLCD"/>
+      <viewAttribute id="IBPUNO"/>
+      <viewAttribute id="IBORQA"/>
+      <viewAttribute id="IBCFQA"/>
+      <viewAttribute id="IBRVQA"/>
+      <viewAttribute id="MMBUAR"/>
+      <viewAttribute id="MMACRF"/>
+      <viewAttribute id="IBCPPR"/>
+      <viewAttribute id="VHORTY"/>
+      <viewAttribute id="CC_MATNR"/>
+      <viewAttribute id="CC_ZZZSAP"/>
+      <viewAttribute hidden="true" id="JOIN$CC_ZZZSAP$CC_MATNR"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="MATERIAL_STATUS" datatype="NVARCHAR" length="20" expressionLanguage="SQL">
+        <formula>CASE WHEN &quot;CC_MATNR&quot; IS NOT NULL THEN 'VALID'
+    ELSE 'INVALID'
+END
+</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="Projection_SRC">
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHPROJ" source="VHPROJ"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHWHLO" source="VHWHLO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHSCHN" source="VHSCHN"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHSTDT" source="VHSTDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHFIDT" source="VHFIDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHREND" source="VHREND"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHPRNO" source="VHPRNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHAOID" source="VHAOID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHCONO" source="VHCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHMFNO" source="VHMFNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHRGDT" source="VHRGDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOMFNO" source="VOMFNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOPRNO" source="VOPRNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOOPNO" source="VOOPNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBRORL" source="IBRORL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBCONO" source="IBCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBITNO" source="IBITNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOSUNO" source="VOSUNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZZZSAP" source="ZZZSAP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MBPLCD" source="MBPLCD"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBPUNO" source="IBPUNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBORQA" source="IBORQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBCFQA" source="IBCFQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBRVQA" source="IBRVQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MMBUAR" source="MMBUAR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MMACRF" source="MMACRF"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBCPPR" source="IBCPPR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHORTY" source="VHORTY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="CC_ZZZSAP" source="CC_ZZZSAP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$CC_ZZZSAP$CC_MATNR" source="CC_ZZZSAP"/>
+    </input>
+    <input node="Projection_MARA">
+      <mapping xsi:type="Calculation:AttributeMapping" target="MATNR" source="MATNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="CC_MATNR" source="CC_MATNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$CC_ZZZSAP$CC_MATNR" source="CC_MATNR"/>
+    </input>
+    <joinAttribute name="JOIN$CC_ZZZSAP$CC_MATNR"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_MAST" cardinality="CN_N" joinType="leftOuter">
+    <viewAttributes>
+      <viewAttribute id="MATNR"/>
+      <viewAttribute id="VHPROJ"/>
+      <viewAttribute id="VHWHLO"/>
+      <viewAttribute id="VHSCHN"/>
+      <viewAttribute id="VHSTDT"/>
+      <viewAttribute id="VHFIDT"/>
+      <viewAttribute id="VHREND"/>
+      <viewAttribute id="VHPRNO"/>
+      <viewAttribute id="VHAOID"/>
+      <viewAttribute id="VHCONO"/>
+      <viewAttribute id="VHMFNO"/>
+      <viewAttribute id="VHRGDT"/>
+      <viewAttribute id="VOMFNO"/>
+      <viewAttribute id="VOPRNO"/>
+      <viewAttribute id="VOOPNO"/>
+      <viewAttribute id="IBRORL"/>
+      <viewAttribute id="IBCONO"/>
+      <viewAttribute id="IBITNO"/>
+      <viewAttribute id="VOSUNO"/>
+      <viewAttribute id="ZZZSAP"/>
+      <viewAttribute id="MBPLCD"/>
+      <viewAttribute id="IBPUNO"/>
+      <viewAttribute id="IBORQA"/>
+      <viewAttribute id="IBCFQA"/>
+      <viewAttribute id="IBRVQA"/>
+      <viewAttribute id="MMBUAR"/>
+      <viewAttribute id="MMACRF"/>
+      <viewAttribute id="IBCPPR"/>
+      <viewAttribute id="VHORTY"/>
+      <viewAttribute id="CC_MATNR"/>
+      <viewAttribute id="CC_ZZZSAP"/>
+      <viewAttribute id="MATERIAL_STATUS"/>
+      <viewAttribute id="MAST_MATNR"/>
+      <viewAttribute hidden="true" id="JOIN$CC_ZZZSAP$CC_MATNR_MAST"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="BOM_Found" datatype="NVARCHAR" length="20" expressionLanguage="SQL">
+        <formula>CASE WHEN &quot;MAST_MATNR&quot; IS NOT NULL THEN 'VALID'
+    ELSE 'INVALID'
+END
+</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="Join_ZITMAS_MARA">
+      <mapping xsi:type="Calculation:AttributeMapping" target="MATNR" source="MATNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHPROJ" source="VHPROJ"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHWHLO" source="VHWHLO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHSCHN" source="VHSCHN"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHSTDT" source="VHSTDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHFIDT" source="VHFIDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHREND" source="VHREND"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHPRNO" source="VHPRNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHAOID" source="VHAOID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHCONO" source="VHCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHMFNO" source="VHMFNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHRGDT" source="VHRGDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOMFNO" source="VOMFNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOPRNO" source="VOPRNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOOPNO" source="VOOPNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBRORL" source="IBRORL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBCONO" source="IBCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBITNO" source="IBITNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOSUNO" source="VOSUNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZZZSAP" source="ZZZSAP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MBPLCD" source="MBPLCD"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBPUNO" source="IBPUNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBORQA" source="IBORQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBCFQA" source="IBCFQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBRVQA" source="IBRVQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MMBUAR" source="MMBUAR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MMACRF" source="MMACRF"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBCPPR" source="IBCPPR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHORTY" source="VHORTY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="CC_MATNR" source="CC_MATNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="CC_ZZZSAP" source="CC_ZZZSAP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MATERIAL_STATUS" source="MATERIAL_STATUS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$CC_ZZZSAP$CC_MATNR_MAST" source="CC_ZZZSAP"/>
+    </input>
+    <input node="Projection_MAST">
+      <mapping xsi:type="Calculation:AttributeMapping" target="MAST_MATNR" source="MAST_MATNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$CC_ZZZSAP$CC_MATNR_MAST" source="CC_MATNR_MAST"/>
+    </input>
+    <joinAttribute name="JOIN$CC_ZZZSAP$CC_MATNR_MAST"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_MAPL" cardinality="CN_N" joinType="leftOuter">
+    <viewAttributes>
+      <viewAttribute id="BOM_Found"/>
+      <viewAttribute id="MATNR"/>
+      <viewAttribute id="VHPROJ"/>
+      <viewAttribute id="VHWHLO"/>
+      <viewAttribute id="VHSCHN"/>
+      <viewAttribute id="VHSTDT"/>
+      <viewAttribute id="VHFIDT"/>
+      <viewAttribute id="VHREND"/>
+      <viewAttribute id="VHPRNO"/>
+      <viewAttribute id="VHAOID"/>
+      <viewAttribute id="VHCONO"/>
+      <viewAttribute id="VHMFNO"/>
+      <viewAttribute id="VHRGDT"/>
+      <viewAttribute id="VOMFNO"/>
+      <viewAttribute id="VOPRNO"/>
+      <viewAttribute id="VOOPNO"/>
+      <viewAttribute id="IBRORL"/>
+      <viewAttribute id="IBCONO"/>
+      <viewAttribute id="IBITNO"/>
+      <viewAttribute id="VOSUNO"/>
+      <viewAttribute id="ZZZSAP"/>
+      <viewAttribute id="MBPLCD"/>
+      <viewAttribute id="IBPUNO"/>
+      <viewAttribute id="IBORQA"/>
+      <viewAttribute id="IBCFQA"/>
+      <viewAttribute id="IBRVQA"/>
+      <viewAttribute id="MMBUAR"/>
+      <viewAttribute id="MMACRF"/>
+      <viewAttribute id="IBCPPR"/>
+      <viewAttribute id="VHORTY"/>
+      <viewAttribute id="CC_MATNR"/>
+      <viewAttribute id="CC_ZZZSAP"/>
+      <viewAttribute id="MATERIAL_STATUS"/>
+      <viewAttribute id="MAST_MATNR"/>
+      <viewAttribute id="MAPL_MATNR"/>
+      <viewAttribute hidden="true" id="JOIN$CC_ZZZSAP$CC_MATNR_MAPL"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="CC_Routing_Found" datatype="NVARCHAR" length="40" expressionLanguage="SQL">
+        <formula>CASE WHEN &quot;MAPL_MATNR&quot; IS NOT NULL THEN 'VALID'
+    ELSE 'INVALID'
+END
+</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="Join_MAST">
+      <mapping xsi:type="Calculation:AttributeMapping" target="BOM_Found" source="BOM_Found"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MATNR" source="MATNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHPROJ" source="VHPROJ"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHWHLO" source="VHWHLO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHSCHN" source="VHSCHN"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHSTDT" source="VHSTDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHFIDT" source="VHFIDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHREND" source="VHREND"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHPRNO" source="VHPRNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHAOID" source="VHAOID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHCONO" source="VHCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHMFNO" source="VHMFNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHRGDT" source="VHRGDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOMFNO" source="VOMFNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOPRNO" source="VOPRNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOOPNO" source="VOOPNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBRORL" source="IBRORL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBCONO" source="IBCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBITNO" source="IBITNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOSUNO" source="VOSUNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZZZSAP" source="ZZZSAP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MBPLCD" source="MBPLCD"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBPUNO" source="IBPUNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBORQA" source="IBORQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBCFQA" source="IBCFQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBRVQA" source="IBRVQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MMBUAR" source="MMBUAR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MMACRF" source="MMACRF"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBCPPR" source="IBCPPR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHORTY" source="VHORTY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="CC_MATNR" source="CC_MATNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="CC_ZZZSAP" source="CC_ZZZSAP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MATERIAL_STATUS" source="MATERIAL_STATUS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MAST_MATNR" source="MAST_MATNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$CC_ZZZSAP$CC_MATNR_MAPL" source="CC_ZZZSAP"/>
+    </input>
+    <input node="Projection_MAPL">
+      <mapping xsi:type="Calculation:AttributeMapping" target="MAPL_MATNR" source="MAPL_MATNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$CC_ZZZSAP$CC_MATNR_MAPL" source="CC_MATNR_MAPL"/>
+    </input>
+    <joinAttribute name="JOIN$CC_ZZZSAP$CC_MATNR_MAPL"/>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Join_MAPL">
+  <attributes>
+    <attribute id="MATNR" order="1" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MATNR"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="MATNR"/>
+    </attribute>
+    <attribute id="VHPROJ" order="2" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHPROJ"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="VHPROJ"/>
+    </attribute>
+    <attribute id="VHWHLO" order="3" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHWHLO"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="VHWHLO"/>
+    </attribute>
+    <attribute id="VHSCHN" order="4" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHSCHN"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="VHSCHN"/>
+    </attribute>
+    <attribute id="VHSTDT" order="5" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHSTDT"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="VHSTDT"/>
+    </attribute>
+    <attribute id="VHFIDT" order="6" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHFIDT"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="VHFIDT"/>
+    </attribute>
+    <attribute id="VHREND" order="7" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHREND"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="VHREND"/>
+    </attribute>
+    <attribute id="VHPRNO" order="8" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHPRNO"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="VHPRNO"/>
+    </attribute>
+    <attribute id="VHAOID" order="9" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHAOID"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="VHAOID"/>
+    </attribute>
+    <attribute id="VHCONO" order="10" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHCONO"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="VHCONO"/>
+    </attribute>
+    <attribute id="VHMFNO" order="11" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHMFNO"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="VHMFNO"/>
+    </attribute>
+    <attribute id="VHRGDT" order="12" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHRGDT"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="VHRGDT"/>
+    </attribute>
+    <attribute id="VOMFNO" order="13" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VOMFNO"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="VOMFNO"/>
+    </attribute>
+    <attribute id="VOPRNO" order="14" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VOPRNO"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="VOPRNO"/>
+    </attribute>
+    <attribute id="VOOPNO" order="15" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VOOPNO"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="VOOPNO"/>
+    </attribute>
+    <attribute id="IBRORL" order="16" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBRORL"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="IBRORL"/>
+    </attribute>
+    <attribute id="IBCONO" order="17" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBCONO"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="IBCONO"/>
+    </attribute>
+    <attribute id="IBITNO" order="18" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBITNO"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="IBITNO"/>
+    </attribute>
+    <attribute id="VOSUNO" order="19" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VOSUNO"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="VOSUNO"/>
+    </attribute>
+    <attribute id="ZZZSAP" order="20" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="ZZZSAP"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="ZZZSAP"/>
+    </attribute>
+    <attribute id="MBPLCD" order="21" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MBPLCD"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="MBPLCD"/>
+    </attribute>
+    <attribute id="IBPUNO" order="22" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBPUNO"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="IBPUNO"/>
+    </attribute>
+    <attribute id="IBORQA" order="23" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBORQA"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="IBORQA"/>
+    </attribute>
+    <attribute id="IBCFQA" order="24" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBCFQA"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="IBCFQA"/>
+    </attribute>
+    <attribute id="IBRVQA" order="25" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBRVQA"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="IBRVQA"/>
+    </attribute>
+    <attribute id="MMBUAR" order="26" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MMBUAR"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="MMBUAR"/>
+    </attribute>
+    <attribute id="MMACRF" order="27" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MMACRF"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="MMACRF"/>
+    </attribute>
+    <attribute id="IBCPPR" order="28" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBCPPR"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="IBCPPR"/>
+    </attribute>
+    <attribute id="VHORTY" order="29" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHORTY"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="VHORTY"/>
+    </attribute>
+    <attribute id="CC_MATNR" order="30" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="CC_MATNR"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="CC_MATNR"/>
+    </attribute>
+    <attribute id="CC_ZZZSAP" order="31" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="CC_ZZZSAP"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="CC_ZZZSAP"/>
+    </attribute>
+    <attribute id="MATERIAL_STATUS" order="32" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MATERIAL_STATUS"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="MATERIAL_STATUS"/>
+    </attribute>
+    <attribute id="MAST_MATNR" order="33" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MAST_MATNR"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="MAST_MATNR"/>
+    </attribute>
+    <attribute id="MAPL_MATNR" order="34" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="MATNR"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="MAPL_MATNR"/>
+    </attribute>
+    <attribute id="CC_Routing_Found" order="35" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="CC_Routing_Found"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="CC_Routing_Found"/>
+    </attribute>
+    <attribute id="BOM_Found" order="40" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="BOM_Found"/>
+      <keyMapping columnObjectName="Join_MAPL" columnName="BOM_Found"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes>
+    <calculatedAttribute id="PROD_ALTERNATIVE" order="36" semanticType="empty" displayAttribute="false" attributeHierarchyActive="false">
+      <keyCalculation datatype="NVARCHAR" expressionLanguage="SQL" length="20">
+        <formula>CASE
+    WHEN TRIM(&quot;VHAOID&quot;) IS NULL OR TRIM(&quot;VHAOID&quot;) = '' THEN '01F1'
+    WHEN TRIM(&quot;VHAOID&quot;) IN ('F1','F2','F3','F4','F5','F6','F7','F8')
+        THEN '01' || TRIM(&quot;VHAOID&quot;)
+    ELSE NULL
+END 
+</formula>
+      </keyCalculation>
+    </calculatedAttribute>
+    <calculatedAttribute id="OPEN_QTY_STATUS" order="37" semanticType="empty" displayAttribute="false" attributeHierarchyActive="false">
+      <keyCalculation datatype="NVARCHAR" expressionLanguage="SQL" length="20">
+        <formula>CASE WHEN (&quot;IBCFQA&quot; - &quot;IBRVQA&quot;) &gt; 0 THEN 'VALID'
+     ELSE 'INVALID'
+END
+</formula>
+      </keyCalculation>
+    </calculatedAttribute>
+    <calculatedAttribute id="SEASON_STATUS" order="38" semanticType="empty" displayAttribute="false" attributeHierarchyActive="false">
+      <keyCalculation datatype="NVARCHAR" expressionLanguage="SQL" length="20">
+        <formula> CASE
+    WHEN &quot;VHPROJ&quot; IS NULL OR TRIM(&quot;VHPROJ&quot;) = ''
+        THEN 'INVALID_MISSING_SEASON'
+    ELSE 'VALID'
+END 
+</formula>
+      </keyCalculation>
+    </calculatedAttribute>
+  
+    <calculatedAttribute id="PRODUCTION_ORDER_TYPE_STATUS" order="39" semanticType="empty" displayAttribute="false" attributeHierarchyActive="false">
+  
+      <keyCalculation datatype="NVARCHAR" expressionLanguage="SQL" length="20">
+  
+        <formula>CASE WHEN &quot;VHORTY&quot; in ('2PR','3PU','3PU','2UN','3UN','2RE','3RE','RR4','RR5','RR9','RRO','RRN','RRD','RR1','RR3','RR6','RR7') THEN 'VALID'
+     WHEN SUBSTRING(&quot;VHORTY&quot;, 2,2) = 'PR' THEN 'VALID'
+ELSE 'INVALID' END</formula>
+  
+      </keyCalculation>
+  
+    </calculatedAttribute>
+  </calculatedAttributes>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="422" y="112"/>
+    
+      <rectangleSize width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_SRC" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="92" y="696"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_MARA" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="302" y="696"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="Projection_MAST" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="384" y="536"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="Projection_MAPL" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="489" y="376"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Join_ZITMAS_MARA" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="118" y="536"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="Projection_SRC" modelObjectNameSpace="Join_ZITMAS_MARA" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="20" y="30"/>
+      <rectangleSize width="154"/>
+    </shape>
+    <shape modelObjectName="Projection_MARA" modelObjectNameSpace="Join_ZITMAS_MARA" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="320" y="30"/>
+      <rectangleSize width="165"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Join_MAST" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="145" y="376"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="Join_ZITMAS_MARA" modelObjectNameSpace="Join_MAST" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="100" y="25"/>
+      <rectangleSize width="208"/>
+    </shape>
+    <shape modelObjectName="Projection_MAST" modelObjectNameSpace="Join_MAST" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="400" y="30"/>
+      <rectangleSize width="250"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Join_MAPL" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="422" y="217"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="Join_MAST" modelObjectNameSpace="Join_MAPL" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="20" y="30"/>
+      <rectangleSize width="208"/>
+    </shape>
+    <shape modelObjectName="Projection_MAPL" modelObjectNameSpace="Join_MAPL" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="320" y="30"/>
+      <rectangleSize width="163"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>
