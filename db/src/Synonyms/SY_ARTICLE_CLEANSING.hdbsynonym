@@ -1,0 +1,140 @@
+{
+  "EHUB.Synonyms::SY_STG_PLM_photo_c2sap_style_sku": {
+    "target": {
+      "object": "STG_PLM_photo_c2sap_style_sku",
+      "schema": "ZSLT_SHE"
+    }
+  },
+   "EHUB.Synonyms::SY_STG_PLM_photo_c2sap_material_sku": {
+    "target": {
+      "object": "STG_PLM_photo_c2sap_material_sku",
+      "schema": "ZSLT_SHE"
+    }
+  },
+    "EHUB.Synonyms::SY_STG_PLM_photo_c2sap_style": {
+    "target": {
+      "object": "STG_PLM_photo_c2sap_style",
+      "schema": "ZSLT_SHE"
+    }
+  },
+     "EHUB.Synonyms::SY_STG_PLM_photo_c2sap_material": {
+    "target": {
+      "object": "STG_PLM_photo_c2sap_material",
+      "schema": "ZSLT_SHE"
+    }
+  },
+  "EHUB.Synonyms::SY_STG_PLM_PHOTO_C2SAP_COLORWAY_SEASONS": {
+    "target": {
+      "object": "STG_PLM_PHOTO_C2SAP_COLORWAY_SEASONS",
+      "schema": "ZSLT_SHE"
+    }
+  },
+    "EHUB.Synonyms::SY_STG_IS2_FSH_SEASONS_MAT": {
+    "target": {
+      "object": "STG_IS2_FSH_SEASONS_MAT",
+      "schema": "ZSLT_SHE"
+    }
+  },
+    "EHUB.Synonyms::SY_KLAH": {
+    "target": {
+      "object": "KLAH",
+      "schema": "ZSLT_SHE"
+    }
+  },
+      "EHUB.Synonyms::SY_KSML": {
+    "target": {
+      "object": "KSML",
+      "schema": "ZSLT_SHE"
+    }
+  },
+      "EHUB.Synonyms::SY_STG_IS2_CABN": {
+    "target": {
+      "object": "STG_IS2_CABN",
+      "schema": "ZSLT_SHE"
+     }
+   },
+     "EHUB.Synonyms::SY_STG_IS2_/SAPSLL/CLSNR": {
+    "target": {
+      "object": "STG_IS2_/SAPSLL/CLSNR",
+      "schema": "ZSLT_SHE"
+     }
+   },
+    "EHUB.Synonyms::SY_STG_IS2_WRF_CARE_CODES": {
+    "target": {
+      "object": "STG_IS2_WRF_CARE_CODES",
+      "schema": "ZSLT_SHE"
+     }
+   },
+   "EHUB.Synonyms::SY_STG_IS2_TVEGR": {
+    "target": {
+      "object": "STG_IS2_TVEGR",
+      "schema": "ZSLT_SHE"
+     }
+   },
+    "EHUB.Synonyms::SY_STG_IS2_T023": {
+    "target": {
+      "object": "STG_IS2_T023",
+      "schema": "ZSLT_SHE"
+     }
+   },
+     "EHUB.Synonyms::SY_STG_IS2_T006": {
+    "target": {
+      "object": "STG_IS2_T006",
+      "schema": "ZSLT_SHE"
+     }
+   },
+   "EHUB.Synonyms::SY_STG_IS2_T179": {
+    "target": {
+      "object": "STG_IS2_T179",
+      "schema": "ZSLT_SHE"
+     }
+   },
+   "EHUB.Synonyms::SY_STG_IS2_MGEF": {
+    "target": {
+      "object": "STG_IS2_MGEF",
+      "schema": "ZSLT_SHE"
+     }
+   },
+    "EHUB.Synonyms::SY_STG_IS2_ZZ1_C20FB5FC848D": {
+    "target": {
+      "object": "STG_IS2_ZZ1_C20FB5FC848D",
+      "schema": "ZSLT_SHE"
+     }
+   },
+    "EHUB.Synonyms::SY_STG_IS2_T005": {
+    "target": {
+      "object": "STG_IS2_T005",
+      "schema": "ZSLT_SHE"
+     }
+   },
+     "EHUB.Synonyms::SY_STG_IS2_T6WFG": {
+    "target": {
+      "object": "STG_IS2_T6WFG",
+      "schema": "ZSLT_SHE"
+     }
+   },
+     "EHUB.Synonyms::SY_STG_IS2_WRF_FIBER_CODES": {
+    "target": {
+      "object": "STG_IS2_WRF_FIBER_CODES",
+      "schema": "ZSLT_SHE"
+     }
+   },
+     "EHUB.Synonyms::SY_STG_PLM_photo_c2sap_compositions": {
+    "target": {
+      "object": "STG_PLM_photo_c2sap_compositions",
+      "schema": "ZSLT_SHE"
+     }
+   },
+    "EHUB.Synonyms::SY_STG_PLM_photo_c2sap_mat_compositions": {
+    "target": {
+      "object": "STG_PLM_photo_c2sap_mat_compositions",
+      "schema": "ZSLT_SHE"
+     }
+   },
+    "EHUB.Synonyms::SY_STG_IS2_WRF_CHARVAL": {
+    "target": {
+      "object": "STG_IS2_WRF_CHARVAL",
+      "schema": "ZSLT_SHE"
+     }
+   }
+ }

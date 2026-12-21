@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="CV_SHE_PORD_01_CREATE_CASE01" applyPrivilegeType="NONE" dataCategory="DIMENSION" dimensionType="STANDARD" schemaVersion="3.0" hierarchyGeneration="SQL" outputViewType="Projection" application="BAS" cacheInvalidationPeriod="NONE" enforceSqlExecution="true">
+<descriptions defaultDescription="CV_SHE_PORD_01_CREATE_CASE01"/>
+<localVariables/>
+<variableMappings/>
+<dataSources>
+  <DataSource id="EHUB.Synonyms::SY_TA_PROD_ORDER_CREATE_VLD">
+    <resourceUri>EHUB.Synonyms::SY_TA_PROD_ORDER_CREATE_VLD</resourceUri>
+  </DataSource>
+</dataSources>
+<snapshotProcedures/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_C1" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="ORDER_NUMBER"/>
+      <viewAttribute id="VOOPNO"/>
+      <viewAttribute id="IBRVQA"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="EHUB.Synonyms::SY_TA_PROD_ORDER_CREATE_VLD"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:AggregationView" id="Aggregation_C1">
+    <viewAttributes>
+      <viewAttribute id="ORDER_NUMBER"/>
+      <viewAttribute id="MIN_VOOPNO" aggregationType="min"/>
+      <viewAttribute id="MIN_IBRVQA" aggregationType="min"/>
+      <viewAttribute id="MAX_IBRVQA" aggregationType="max"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <restrictedViewAttributes/>
+    <input node="Projection_C1">
+      <mapping xsi:type="Calculation:AttributeMapping" target="MIN_VOOPNO" source="VOOPNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MIN_IBRVQA" source="IBRVQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MAX_IBRVQA" source="IBRVQA"/>
+    </input>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_C1" cardinality="CN_N" joinType="inner">
+    <viewAttributes>
+      <viewAttribute id="IBRVQA"/>
+      <viewAttribute id="ORDER_NUMBER"/>
+      <viewAttribute id="MIN_IBRVQA"/>
+      <viewAttribute id="MAX_IBRVQA"/>
+      <viewAttribute hidden="true" id="JOIN$ORDER_NUMBER$ORDER_NUMBER"/>
+      <viewAttribute hidden="true" id="JOIN$VOOPNO$MIN_VOOPNO"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_C1">
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBRVQA" source="IBRVQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ORDER_NUMBER" source="ORDER_NUMBER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$ORDER_NUMBER$ORDER_NUMBER" source="ORDER_NUMBER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VOOPNO$MIN_VOOPNO" source="VOOPNO"/>
+    </input>
+    <input node="Aggregation_C1">
+      <mapping xsi:type="Calculation:AttributeMapping" target="MIN_IBRVQA" source="MIN_IBRVQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="MAX_IBRVQA" source="MAX_IBRVQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$ORDER_NUMBER$ORDER_NUMBER" source="ORDER_NUMBER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VOOPNO$MIN_VOOPNO" source="MIN_VOOPNO"/>
+    </input>
+    <joinAttribute name="JOIN$ORDER_NUMBER$ORDER_NUMBER"/>
+    <joinAttribute name="JOIN$VOOPNO$MIN_VOOPNO"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:AggregationView" id="Aggregation_1">
+    <viewAttributes>
+      <viewAttribute id="FIRST_OP_IBRVQA" aggregationType="max"/>
+      <viewAttribute id="ORDER_NUMBER"/>
+      <viewAttribute id="MIN_IBRVQA" aggregationType="max"/>
+      <viewAttribute id="MAX_IBRVQA" aggregationType="max"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <restrictedViewAttributes/>
+    <input node="Join_C1">
+      <mapping xsi:type="Calculation:AttributeMapping" target="FIRST_OP_IBRVQA" source="IBRVQA"/>
+    </input>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Aggregation_1">
+  <attributes>
+    <attribute id="FIRST_OP_IBRVQA" order="1" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBRVQA"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="FIRST_OP_IBRVQA"/>
+    </attribute>
+    <attribute id="ORDER_NUMBER" order="2" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="ORDER_NUMBER"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="ORDER_NUMBER"/>
+    </attribute>
+    <attribute id="MIN_IBRVQA" order="3" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBRVQA"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="MIN_IBRVQA"/>
+    </attribute>
+    <attribute id="MAX_IBRVQA" order="5" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBRVQA"/>
+      <keyMapping columnObjectName="Aggregation_1" columnName="MAX_IBRVQA"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes>
+    <calculatedAttribute id="CASE1_STATUS" order="4" semanticType="empty" displayAttribute="false" attributeHierarchyActive="false">
+      <keyCalculation datatype="NVARCHAR" expressionLanguage="SQL" length="20">
+        <formula>CASE
+    WHEN &quot;FIRST_OP_IBRVQA&quot; = 0
+      OR &quot;MIN_IBRVQA&quot; = &quot;MAX_IBRVQA&quot;
+    THEN 'CASE 1'
+    ELSE 'NOT CASE 1'
+END</formula>
+      </keyCalculation>
+    </calculatedAttribute>
+  </calculatedAttributes>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="143.4399453727949" y="112"/>
+    
+      <rectangleSize width="160"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="Projection_C1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="150.16290309613157" y="626.9999964237213"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Aggregation_C1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="91.99999999999999" y="501.9999976158142"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Join_C1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="146.12210013034257" y="341.9999988079071"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="Projection_C1" modelObjectNameSpace="Join_C1" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="20" y="30"/>
+      <rectangleSize width="199"/>
+    </shape>
+    <shape modelObjectName="Aggregation_C1" modelObjectNameSpace="Join_C1" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="320" y="30"/>
+      <rectangleSize width="199"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Aggregation_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="146.12210013034257" y="236.9999988079071"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

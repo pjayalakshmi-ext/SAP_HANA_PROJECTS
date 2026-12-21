@@ -2510,6 +2510,12 @@
       "object": "TA_SHE_EXQC_PLANT_INVALID",
       "schema": "EHUB_ALG"
     }
+  },
+  /****************PRODUCTION ORDER****************/
+   "EHUB.Synonyms::SY_TA_PROD_ORDER_CREATE_VLD": {
+    "target": {
+      "object": "TA_PROD_ORDER_CREATE_VLD",
+      "schema": "EHUB_ALG"
+    }
   }
-
 }

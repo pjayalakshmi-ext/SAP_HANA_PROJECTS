@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="CV_SHE_PORD_02_CREATE_CASE02" applyPrivilegeType="NONE" dataCategory="DIMENSION" dimensionType="STANDARD" schemaVersion="3.0" hierarchyGeneration="SQL" outputViewType="Projection" application="BAS" cacheInvalidationPeriod="NONE" enforceSqlExecution="true">
+<descriptions defaultDescription="CV_SHE_PORD_02_CREATE_CASE02"/>
+<localVariables/>
+<variableMappings/>
+<dataSources>
+  <DataSource id="EHUB.Synonyms::SY_TA_PROD_ORDER_CREATE_VLD">
+    <resourceUri>EHUB.Synonyms::SY_TA_PROD_ORDER_CREATE_VLD</resourceUri>
+  </DataSource>
+</dataSources>
+<snapshotProcedures/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_C2">
+    <viewAttributes>
+      <viewAttribute id="ORDER_NUMBER"/>
+      <viewAttribute id="VOOPNO"/>
+      <viewAttribute id="IBCFQA"/>
+      <viewAttribute id="IBRVQA"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="REMAINING_QTY" datatype="DECIMAL" length="13" scale="2" expressionLanguage="SQL">
+        <formula>&quot;IBCFQA&quot; - &quot;IBRVQA&quot;</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="EHUB.Synonyms::SY_TA_PROD_ORDER_CREATE_VLD"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_FLAG">
+    <viewAttributes>
+      <viewAttribute id="ORDER_NUMBER"/>
+      <viewAttribute id="VOOPNO"/>
+      <viewAttribute id="IBCFQA"/>
+      <viewAttribute id="IBRVQA"/>
+      <viewAttribute id="REMAINING_QTY"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="COMPLETED_FLAG" datatype="INTEGER" expressionLanguage="SQL">
+        <formula>CASE
+    WHEN &quot;REMAINING_QTY&quot; = 0 THEN 1
+    ELSE 0
+END</formula>
+      </calculatedViewAttribute>
+      <calculatedViewAttribute id="PENDING_FLAG" datatype="INTEGER" expressionLanguage="SQL">
+        <formula>CASE
+    WHEN &quot;REMAINING_QTY&quot; &gt; 0 THEN 1
+    ELSE 0
+END</formula>
+      </calculatedViewAttribute>
+      <calculatedViewAttribute id="PENDING_QTY" datatype="DECIMAL" length="13" scale="2" expressionLanguage="SQL">
+        <formula>CASE
+    WHEN &quot;REMAINING_QTY&quot; &gt; 0
+    THEN &quot;REMAINING_QTY&quot;
+    ELSE NULL
+END</formula>
+      </calculatedViewAttribute>
+      <calculatedViewAttribute id="COMPLETED_OP_NO" datatype="DECIMAL" length="4" scale="0" expressionLanguage="SQL">
+        <formula>CASE
+    WHEN &quot;REMAINING_QTY&quot; = 0
+    THEN &quot;VOOPNO&quot;
+    ELSE NULL
+END</formula>
+      </calculatedViewAttribute>
+      <calculatedViewAttribute id="PENDING_OP_NO" datatype="DECIMAL" length="4" scale="0" expressionLanguage="SQL">
+        <formula>CASE
+    WHEN &quot;REMAINING_QTY&quot; &gt; 0
+    THEN &quot;VOOPNO&quot;
+    ELSE NULL
+END</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="Projection_C2"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:AggregationView" id="Aggregation_C2">
+    <viewAttributes>
+      <viewAttribute id="ORDER_NUMBER"/>
+      <viewAttribute id="COMPLETED_FLAG" aggregationType="sum"/>
+      <viewAttribute id="PENDING_FLAG" aggregationType="sum"/>
+      <viewAttribute id="PENDING_QTY_MIN" aggregationType="min"/>
+      <viewAttribute id="PENDING_QTY_MAX" aggregationType="max"/>
+      <viewAttribute id="COMPLETED_OP_NO" aggregationType="max"/>
+      <viewAttribute id="PENDING_OP_NO" aggregationType="min"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <restrictedViewAttributes/>
+    <input node="Projection_FLAG">
+      <mapping xsi:type="Calculation:AttributeMapping" target="PENDING_QTY_MIN" source="PENDING_QTY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="PENDING_QTY_MAX" source="PENDING_QTY"/>
+    </input>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Aggregation_C2">
+  <attributes>
+    <attribute id="ORDER_NUMBER" order="2" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="ORDER_NUMBER"/>
+      <keyMapping columnObjectName="Aggregation_C2" columnName="ORDER_NUMBER"/>
+    </attribute>
+    <attribute id="COMPLETED_FLAG" order="3" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="COMPLETED_FLAG"/>
+      <keyMapping columnObjectName="Aggregation_C2" columnName="COMPLETED_FLAG"/>
+    </attribute>
+    <attribute id="PENDING_FLAG" order="4" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="PENDING_FLAG"/>
+      <keyMapping columnObjectName="Aggregation_C2" columnName="PENDING_FLAG"/>
+    </attribute>
+    <attribute id="PENDING_QTY_MIN" order="5" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="PENDING_QTY"/>
+      <keyMapping columnObjectName="Aggregation_C2" columnName="PENDING_QTY_MIN"/>
+    </attribute>
+    <attribute id="PENDING_QTY_MAX" order="6" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="PENDING_QTY_1"/>
+      <keyMapping columnObjectName="Aggregation_C2" columnName="PENDING_QTY_MAX"/>
+    </attribute>
+    <attribute id="COMPLETED_OP_NO" order="7" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="COMPLETED_OP_NO"/>
+      <keyMapping columnObjectName="Aggregation_C2" columnName="COMPLETED_OP_NO"/>
+    </attribute>
+    <attribute id="PENDING_OP_NO" order="8" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="PENDING_OP_NO"/>
+      <keyMapping columnObjectName="Aggregation_C2" columnName="PENDING_OP_NO"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes>
+    <calculatedAttribute id="CASE2_STATUS" order="1" semanticType="empty" displayAttribute="false" attributeHierarchyActive="false">
+      <keyCalculation datatype="NVARCHAR" expressionLanguage="SQL" length="20">
+        <formula>CASE
+    WHEN &quot;COMPLETED_FLAG&quot; &gt; 0
+     AND &quot;PENDING_FLAG&quot; &gt; 0
+     AND &quot;COMPLETED_OP_NO&quot; &lt; &quot;PENDING_OP_NO&quot;
+     AND &quot;PENDING_QTY_MIN&quot; = &quot;PENDING_QTY_MAX&quot;
+    THEN 'CASE 2'
+    ELSE 'NOT CASE 2'
+END</formula>
+      </keyCalculation>
+    </calculatedAttribute>
+  </calculatedAttributes>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="Projection_C2" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="91" y="353"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_FLAG" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="81" y="261"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Aggregation_C2" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="81" y="188"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

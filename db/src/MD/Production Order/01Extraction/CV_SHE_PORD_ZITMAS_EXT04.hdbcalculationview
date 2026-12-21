@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="CV_SHE_PORD_ZITMAS_EXT04" applyPrivilegeType="NONE" dataCategory="DIMENSION" dimensionType="STANDARD" schemaVersion="3.0" hierarchyGeneration="SQL" outputViewType="Projection" application="BAS" cacheInvalidationPeriod="NONE" enforceSqlExecution="true">
+<descriptions defaultDescription="CV_SHE_PORD_ZITMAS_EXT04"/>
+<localVariables/>
+<variableMappings/>
+<dataSources>
+  <DataSource id="CV_SHE_PORD_MPLINE_JOIN_EXT03">
+    <resourceUri>CV_SHE_PORD_MPLINE_JOIN_EXT03</resourceUri>
+  </DataSource>
+  <DataSource id="EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TZITMAS">
+    <resourceUri>EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TZITMAS</resourceUri>
+  </DataSource>
+  <DataSource id="EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TCIDMAS">
+    <resourceUri>EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TCIDMAS</resourceUri>
+  </DataSource>
+</dataSources>
+<snapshotProcedures/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:ProjectionView" id="P01_MPLINE">
+    <viewAttributes>
+      <viewAttribute id="VHPROJ"/>
+      <viewAttribute id="VHWHLO"/>
+      <viewAttribute id="VHSCHN"/>
+      <viewAttribute id="VHSTDT"/>
+      <viewAttribute id="VHFIDT"/>
+      <viewAttribute id="VHREND"/>
+      <viewAttribute id="VHPRNO"/>
+      <viewAttribute id="VHAOID"/>
+      <viewAttribute id="VHCONO"/>
+      <viewAttribute id="VHMFNO"/>
+      <viewAttribute id="VHRGDT"/>
+      <viewAttribute id="VOCONO"/>
+      <viewAttribute id="VOMFNO"/>
+      <viewAttribute id="VOPRNO"/>
+      <viewAttribute id="VOOPNO"/>
+      <viewAttribute id="IBRORL"/>
+      <viewAttribute id="IBCONO"/>
+      <viewAttribute id="IBITNO"/>
+    
+      <viewAttribute id="VOSUNO"/>
+    
+      <viewAttribute id="IBPUNO"/>
+      <viewAttribute id="IBORQA"/>
+      <viewAttribute id="IBCFQA"/>
+      <viewAttribute id="IBRVQA"/>
+    
+      <viewAttribute id="IBCPPR"/>
+    
+      <viewAttribute id="VHORTY"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="CV_SHE_PORD_MPLINE_JOIN_EXT03"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="P02_ZITMAS">
+    <viewAttributes>
+      <viewAttribute id="ZZCONO"/>
+      <viewAttribute id="ZZITNO"/>
+    
+      <viewAttribute id="ZZZSAP"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TZITMAS"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="P03_CIDMAS">
+    <viewAttributes>
+      <viewAttribute id="IDCONO"/>
+      <viewAttribute id="IDSUNO"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TCIDMAS"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="J_MPLINE_ZITMAS_01" cardinality="CN_N" joinType="leftOuter">
+    <viewAttributes>
+      <viewAttribute id="VHPROJ"/>
+      <viewAttribute id="VHWHLO"/>
+      <viewAttribute id="VHSCHN"/>
+      <viewAttribute id="VHSTDT"/>
+      <viewAttribute id="VHFIDT"/>
+      <viewAttribute id="VHREND"/>
+      <viewAttribute id="VHPRNO"/>
+      <viewAttribute id="VHAOID"/>
+      <viewAttribute id="VHCONO"/>
+      <viewAttribute id="VHMFNO"/>
+      <viewAttribute id="VHRGDT"/>
+      <viewAttribute id="VOCONO"/>
+      <viewAttribute id="VOMFNO"/>
+      <viewAttribute id="VOPRNO"/>
+      <viewAttribute id="VOOPNO"/>
+      <viewAttribute id="IBRORL"/>
+      <viewAttribute id="IBCONO"/>
+      <viewAttribute id="IBITNO"/>
+      <viewAttribute id="VOSUNO"/>
+      <viewAttribute id="ZZCONO"/>
+      <viewAttribute id="ZZITNO"/>
+      <viewAttribute id="ZZZSAP"/>
+      <viewAttribute id="IBPUNO"/>
+      <viewAttribute id="IBORQA"/>
+      <viewAttribute id="IBCFQA"/>
+      <viewAttribute id="IBRVQA"/>
+      <viewAttribute id="IBCPPR"/>
+      <viewAttribute id="VHORTY"/>
+      <viewAttribute hidden="true" id="JOIN$IBCONO$ZZCONO"/>
+      <viewAttribute hidden="true" id="JOIN$IBITNO$ZZITNO"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="P01_MPLINE">
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHPROJ" source="VHPROJ"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHWHLO" source="VHWHLO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHSCHN" source="VHSCHN"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHSTDT" source="VHSTDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHFIDT" source="VHFIDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHREND" source="VHREND"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHPRNO" source="VHPRNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHAOID" source="VHAOID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHCONO" source="VHCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHMFNO" source="VHMFNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHRGDT" source="VHRGDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOCONO" source="VOCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOMFNO" source="VOMFNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOPRNO" source="VOPRNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOOPNO" source="VOOPNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBRORL" source="IBRORL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBCONO" source="IBCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBITNO" source="IBITNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOSUNO" source="VOSUNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBPUNO" source="IBPUNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBORQA" source="IBORQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBCFQA" source="IBCFQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBRVQA" source="IBRVQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBCPPR" source="IBCPPR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHORTY" source="VHORTY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$IBCONO$ZZCONO" source="IBCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$IBITNO$ZZITNO" source="IBITNO"/>
+    </input>
+    <input node="P02_ZITMAS">
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZZCONO" source="ZZCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZZITNO" source="ZZITNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZZZSAP" source="ZZZSAP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$IBCONO$ZZCONO" source="ZZCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$IBITNO$ZZITNO" source="ZZITNO"/>
+    </input>
+    <joinAttribute name="JOIN$IBCONO$ZZCONO"/>
+    <joinAttribute name="JOIN$IBITNO$ZZITNO"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="J_MPL_ZIT_CODMAS" cardinality="CN_N" joinType="inner">
+    <viewAttributes>
+      <viewAttribute id="VHPROJ"/>
+      <viewAttribute id="VHWHLO"/>
+      <viewAttribute id="VHSCHN"/>
+      <viewAttribute id="VHSTDT"/>
+      <viewAttribute id="VHFIDT"/>
+      <viewAttribute id="VHREND"/>
+      <viewAttribute id="VHPRNO"/>
+      <viewAttribute id="VHAOID"/>
+      <viewAttribute id="VHCONO"/>
+      <viewAttribute id="VHMFNO"/>
+      <viewAttribute id="VHRGDT"/>
+      <viewAttribute id="VOCONO"/>
+      <viewAttribute id="VOMFNO"/>
+      <viewAttribute id="VOPRNO"/>
+      <viewAttribute id="VOOPNO"/>
+      <viewAttribute id="IBRORL"/>
+      <viewAttribute id="IBCONO"/>
+      <viewAttribute id="IBITNO"/>
+      <viewAttribute id="VOSUNO"/>
+      <viewAttribute id="ZZCONO"/>
+      <viewAttribute id="ZZITNO"/>
+      <viewAttribute id="ZZZSAP"/>
+      <viewAttribute id="IBPUNO"/>
+      <viewAttribute id="IBORQA"/>
+      <viewAttribute id="IBCFQA"/>
+      <viewAttribute id="IBRVQA"/>
+      <viewAttribute id="IBCPPR"/>
+      <viewAttribute id="VHORTY"/>
+      <viewAttribute hidden="true" id="JOIN$VOCONO$IDCONO"/>
+      <viewAttribute hidden="true" id="JOIN$VOSUNO$IDSUNO"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="J_MPLINE_ZITMAS_01">
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHPROJ" source="VHPROJ"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHWHLO" source="VHWHLO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHSCHN" source="VHSCHN"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHSTDT" source="VHSTDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHFIDT" source="VHFIDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHREND" source="VHREND"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHPRNO" source="VHPRNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHAOID" source="VHAOID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHCONO" source="VHCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHMFNO" source="VHMFNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHRGDT" source="VHRGDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOCONO" source="VOCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOMFNO" source="VOMFNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOPRNO" source="VOPRNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOOPNO" source="VOOPNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBRORL" source="IBRORL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBCONO" source="IBCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBITNO" source="IBITNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VOSUNO" source="VOSUNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZZCONO" source="ZZCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZZITNO" source="ZZITNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZZZSAP" source="ZZZSAP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBPUNO" source="IBPUNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBORQA" source="IBORQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBCFQA" source="IBCFQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBRVQA" source="IBRVQA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="IBCPPR" source="IBCPPR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VHORTY" source="VHORTY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VOCONO$IDCONO" source="VOCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VOSUNO$IDSUNO" source="VOSUNO"/>
+    </input>
+    <input node="P03_CIDMAS">
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VOCONO$IDCONO" source="IDCONO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VOSUNO$IDSUNO" source="IDSUNO"/>
+    </input>
+    <joinAttribute name="JOIN$VOCONO$IDCONO"/>
+    <joinAttribute name="JOIN$VOSUNO$IDSUNO"/>
+  </calculationView>
+</calculationViews>
+<logicalModel id="J_MPL_ZIT_CODMAS" filterExpressionLanguage="SQL">
+  <attributes>
+    <attribute id="VHPROJ" order="1" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHPROJ"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="VHPROJ"/>
+    </attribute>
+    <attribute id="VHWHLO" order="2" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHWHLO"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="VHWHLO"/>
+    </attribute>
+    <attribute id="VHSCHN" order="3" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHSCHN"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="VHSCHN"/>
+    </attribute>
+    <attribute id="VHSTDT" order="4" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHSTDT"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="VHSTDT"/>
+    </attribute>
+    <attribute id="VHFIDT" order="5" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHFIDT"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="VHFIDT"/>
+    </attribute>
+    <attribute id="VHREND" order="6" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHREND"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="VHREND"/>
+    </attribute>
+    <attribute id="VHPRNO" order="7" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHPRNO"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="VHPRNO"/>
+    </attribute>
+    <attribute id="VHAOID" order="8" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHAOID"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="VHAOID"/>
+    </attribute>
+    <attribute id="VHCONO" order="9" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHCONO"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="VHCONO"/>
+    </attribute>
+    <attribute id="VHMFNO" order="10" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHMFNO"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="VHMFNO"/>
+    </attribute>
+    <attribute id="VHRGDT" order="11" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHRGDT"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="VHRGDT"/>
+    </attribute>
+    <attribute id="VOCONO" order="12" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VOCONO"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="VOCONO"/>
+    </attribute>
+    <attribute id="VOMFNO" order="13" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VOMFNO"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="VOMFNO"/>
+    </attribute>
+    <attribute id="VOPRNO" order="14" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VOPRNO"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="VOPRNO"/>
+    </attribute>
+    <attribute id="VOOPNO" order="15" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VOOPNO"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="VOOPNO"/>
+    </attribute>
+    <attribute id="IBRORL" order="16" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBRORL"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="IBRORL"/>
+    </attribute>
+    <attribute id="IBCONO" order="17" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBCONO"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="IBCONO"/>
+    </attribute>
+    <attribute id="IBITNO" order="18" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBITNO"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="IBITNO"/>
+    </attribute>
+    <attribute id="VOSUNO" order="19" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VOSUNO"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="VOSUNO"/>
+    </attribute>
+  
+    <attribute id="ZZCONO" order="20" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="ZZCONO"/>
+  
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="ZZCONO"/>
+  
+    </attribute>
+    <attribute id="ZZITNO" order="21" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="ZZITNO"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="ZZITNO"/>
+    </attribute>
+    <attribute id="ZZZSAP" order="22" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="ZZZSAP"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="ZZZSAP"/>
+    </attribute>
+  
+    <attribute id="IBPUNO" order="23" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBPUNO"/>
+  
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="IBPUNO"/>
+  
+    </attribute>
+    <attribute id="IBORQA" order="24" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBORQA"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="IBORQA"/>
+    </attribute>
+    <attribute id="IBCFQA" order="25" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBCFQA"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="IBCFQA"/>
+    </attribute>
+    <attribute id="IBRVQA" order="26" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBRVQA"/>
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="IBRVQA"/>
+    </attribute>
+  
+    <attribute id="IBCPPR" order="27" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBCPPR"/>
+  
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="IBCPPR"/>
+  
+    </attribute>
+  
+    <attribute id="VHORTY" order="28" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VHORTY"/>
+  
+      <keyMapping columnObjectName="J_MPL_ZIT_CODMAS" columnName="VHORTY"/>
+  
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+
+  <filter>&quot;ZZZSAP&quot; IS NOT NULL AND TRIM(&quot;ZZZSAP&quot;) &lt;&gt;''</filter>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="328" y="112"/>
+    
+      <rectangleSize width="160"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="P01_MPLINE" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="92" y="536"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="P02_ZITMAS" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="302" y="536"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="P03_CIDMAS" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="395" y="376"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="J_MPLINE_ZITMAS_01" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="118" y="376"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="P01_MPLINE" modelObjectNameSpace="J_MPLINE_ZITMAS_01" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="20" y="30"/>
+      <rectangleSize width="154"/>
+    </shape>
+    <shape modelObjectName="P02_ZITMAS" modelObjectNameSpace="J_MPLINE_ZITMAS_01" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="320" y="30"/>
+      <rectangleSize width="152"/>
+    </shape>
+    <shape expanded="true" modelObjectName="J_MPL_ZIT_CODMAS" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="328" y="217"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="J_MPLINE_ZITMAS_01" modelObjectNameSpace="J_MPL_ZIT_CODMAS" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="20" y="30"/>
+      <rectangleSize width="250"/>
+    </shape>
+    <shape modelObjectName="P03_CIDMAS" modelObjectNameSpace="J_MPL_ZIT_CODMAS" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="320" y="30"/>
+      <rectangleSize width="250"/>
+    </shape></shapes>
+</layout>
+</Calculation:scenario>

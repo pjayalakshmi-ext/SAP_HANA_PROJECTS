@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="CV_SHE_PORD_MPLINE_EXT02" applyPrivilegeType="NONE" dataCategory="DIMENSION" dimensionType="STANDARD" schemaVersion="3.0" hierarchyGeneration="SQL" outputViewType="Projection" application="BAS" cacheInvalidationPeriod="NONE" enforceSqlExecution="true">
+<descriptions defaultDescription="CV_SHE_PORD_MPLINE_EXT02"/>
+<localVariables/>
+<variableMappings/>
+<dataSources>
+  <DataSource id="EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TMPLINE">
+    <resourceUri>EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TMPLINE</resourceUri>
+  </DataSource>
+</dataSources>
+<snapshotProcedures/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_1">
+    <viewAttributes>
+      <viewAttribute id="IBCONO"/>
+      <viewAttribute id="IBITNO"/>
+      <viewAttribute id="IBRORN"/>
+      <viewAttribute id="IBRORL"/>
+      <viewAttribute id="IBPUNO"/>
+      <viewAttribute id="IBORQA"/>
+      <viewAttribute id="IBCFQA"/>
+      <viewAttribute id="IBRVQA"/>
+      <viewAttribute id="IBCPPR"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="EHUB.Synonyms::SY_ZSLT_SHE_PO_M3TMPLINE"/>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Projection_1">
+  <attributes>
+    <attribute id="IBCONO" order="1" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBCONO"/>
+      <keyMapping columnObjectName="Projection_1" columnName="IBCONO"/>
+    </attribute>
+    <attribute id="IBITNO" order="2" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBITNO"/>
+      <keyMapping columnObjectName="Projection_1" columnName="IBITNO"/>
+    </attribute>
+    <attribute id="IBRORN" order="3" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBRORN"/>
+      <keyMapping columnObjectName="Projection_1" columnName="IBRORN"/>
+    </attribute>
+    <attribute id="IBRORL" order="4" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBRORL"/>
+      <keyMapping columnObjectName="Projection_1" columnName="IBRORL"/>
+    </attribute>
+    <attribute id="IBPUNO" order="5" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBPUNO"/>
+      <keyMapping columnObjectName="Projection_1" columnName="IBPUNO"/>
+    </attribute>
+    <attribute id="IBORQA" order="6" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBORQA"/>
+      <keyMapping columnObjectName="Projection_1" columnName="IBORQA"/>
+    </attribute>
+    <attribute id="IBCFQA" order="7" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBCFQA"/>
+      <keyMapping columnObjectName="Projection_1" columnName="IBCFQA"/>
+    </attribute>
+    <attribute id="IBRVQA" order="8" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBRVQA"/>
+      <keyMapping columnObjectName="Projection_1" columnName="IBRVQA"/>
+    </attribute>
+    <attribute id="IBCPPR" order="9" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="IBCPPR"/>
+      <keyMapping columnObjectName="Projection_1" columnName="IBCPPR"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="Projection_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="105" y="241"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>
